@@ -1,16 +1,19 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { PANEL_URL, PRECIO_TEXTO, CONTACTO_FALLBACK } from '../config'
+import { PANEL_URL, CONTACTO_FALLBACK } from '../config'
 
 /**
- * Form de solicitud. Al enviar:
- *   1. POST a /api/publico/solicitud del panel.
- *   2. El panel guarda el lead y crea el preapproval de Mercado Pago.
- *   3. Redirige al link de pago.
+ * Form de solicitud (bloque 4 de la auditoría del panel, 12/2026). Al enviar:
+ *   1. POST a /api/publico/solicitud del panel, que guarda la solicitud en Leads
+ *      y le avisa al administrador.
+ *   2. Lleva a /gracias/.
+ *   3. El administrador le manda el link de adhesión con su precio: ahí carga los
+ *      datos de facturación, acepta los Términos y Condiciones y adhiere la
+ *      tarjeta; la primera cuota se cobra en ese paso.
  *
- * Si Mercado Pago falla, el panel devuelve 503 con el lead ya guardado. En ese
- * caso mostramos el canal de contacto directo, porque el interesado no tiene
- * que quedarse sin salida.
+ * Hasta el panel v0.52 el formulario cobraba: el panel creaba el débito al
+ * precio de la página y esto redirigía a Mercado Pago (`mp_link`). Ahora no se
+ * cobra nada acá.
  */
 ---
 
@@ -20,8 +23,8 @@ import { PANEL_URL, PRECIO_TEXTO, CONTACTO_FALLBACK } from '../config'
       <div class="lg:sticky lg:top-28">
         <h2 class="titulo-seccion revelar">Empezá ahora.</h2>
         <p class="bajada mt-5 revelar" style="transition-delay: 60ms">
-          Completás estos datos, pagás la primera cuota y dentro de 48 horas lo tenés funcionando
-          con tu cartera adentro.
+          Completás estos datos y te enviamos por correo el link para contratar. Con el primer pago
+          aprobado, en 48 horas hábiles lo tenés funcionando con tu cartera adentro.
         </p>
         <p class="revelar mt-8 text-sm text-slate-400" style="transition-delay: 120ms">
           ¿Preferís preguntar antes?
@@ -103,38 +106,27 @@ import { PANEL_URL, PRECIO_TEXTO, CONTACTO_FALLBACK } from '../config'
         </p>
 
         <button type="submit" id="form-enviar" class="btn-primario mt-6 w-full disabled:opacity-60">
-          <span id="form-enviar-texto">Ir al pago de <span data-precio>{PRECIO_TEXTO}</span></span>
+          <span id="form-enviar-texto">Enviar solicitud</span>
           <Icon id="form-enviar-icono" name="ph:arrow-right-bold" class="h-4 w-4" />
         </button>
 
         <p class="mt-4 text-sm text-slate-500">
-          Te contactamos por email o WhatsApp para coordinar la puesta en marcha. Tus datos no se
-          comparten con nadie.
+          Ahora no se cobra nada. El link para contratar trae tu precio, los datos de facturación y los
+          <a href="/terminos/" class="underline underline-offset-4 hover:text-slate-300">Términos y Condiciones</a>.
+          Tus datos no se comparten con nadie.
         </p>
       </form>
     </div>
   </div>
 </section>
 
-<script define:vars={{ PANEL_URL, PRECIO_TEXTO, FALLBACK: CONTACTO_FALLBACK }}>
+<script define:vars={{ PANEL_URL, FALLBACK: CONTACTO_FALLBACK }}>
   const form = document.getElementById('form-solicitud')
   const boton = document.getElementById('form-enviar')
   const textoBoton = document.getElementById('form-enviar-texto')
   const cajaError = document.getElementById('form-error')
 
-  /**
-   * El importe del botón NO sale de una constante congelada al compilar: el
-   * script de la base pudo haberlo reemplazado por el que manda el panel, que
-   * es el que realmente se va a cobrar. Si `restaurar()` usara la constante,
-   * un error del envío dejaría el botón anunciando un precio y la tarjeta de
-   * arriba otro.
-   *
-   * Se lee de `documentElement.dataset`, no del span de adentro del botón:
-   * `restaurar()` reescribe ese contenido, así que a partir del segundo error
-   * el span ya no estaría y volveríamos al número viejo.
-   */
-  const precioVivo = () => document.documentElement.dataset.precioTexto || PRECIO_TEXTO
-  const textoInicial = () => `Ir al pago de ${precioVivo()}`
+  const textoInicial = () => 'Enviar solicitud'
 
   if (form && boton && textoBoton && cajaError) {
     const mostrarError = (mensaje, ofrecerContacto) => {
@@ -171,6 +163,16 @@ import { PANEL_URL, PRECIO_TEXTO, CONTACTO_FALLBACK } from '../config'
         document.getElementById('cuit')?.focus()
         return
       }
+      // El dígito verificador (módulo 11), como la adhesión del panel: un CUIT
+      // mal tipeado llegaba igual a Leads.
+      const pesos = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]
+      const suma = pesos.reduce((s, p, i) => s + p * Number(cuit[i]), 0)
+      const dv = (11 - (suma % 11)) % 11
+      if (dv === 10 || dv !== Number(cuit[10])) {
+        mostrarError('El CUIT no es válido: revisá los números.', false)
+        document.getElementById('cuit')?.focus()
+        return
+      }
 
       boton.disabled = true
       textoBoton.textContent = 'Procesando'
@@ -188,18 +190,8 @@ import { PANEL_URL, PRECIO_TEXTO, CONTACTO_FALLBACK } from '../config'
         })
         const cuerpo = await respuesta.json().catch(() => null)
 
-        if (respuesta.ok && cuerpo?.data?.mp_link) {
-          window.location.href = cuerpo.data.mp_link
-          return
-        }
-
-        // 503: el lead quedó guardado pero no hay link de pago.
-        if (respuesta.status === 503) {
-          mostrarError(
-            cuerpo?.error ?? 'No pudimos generar el link de pago. Ya tenemos tus datos y te contactamos.',
-            true,
-          )
-          textoBoton.textContent = 'Datos enviados'
+        if (respuesta.ok && cuerpo?.ok) {
+          window.location.href = '/gracias/'
           return
         }
 

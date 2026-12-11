@@ -4,23 +4,22 @@ import { Icon } from 'astro-icon/components'
 import { CONTACTO_FALLBACK } from '../config'
 
 /**
- * Destino del back_url del preapproval de Mercado Pago.
- * El panel manda a https://fidcore.com.ar/gracias despues del pago, así que
- * esta ruta NO se puede renombrar sin cambiar también
- * src/app/api/publico/solicitud/route.ts en el panel.
+ * Después de enviar el formulario de solicitud (bloque 4, 12/2026). Hasta el
+ * panel v0.52 era la vuelta de Mercado Pago después de pagar; ahora el pago es
+ * en el link de adhesión, y esa vuelta es del panel (/adhesion/volver).
  */
 
 const queSigue = [
-  'Te llega un email confirmando la suscripción.',
-  'Preparamos tu sistema con tu logo y las compañías con las que trabajás.',
-  'Te escribimos para coordinar el traspaso de tu cartera actual.',
-  'Dentro de 48 horas lo tenés operativo, con tus datos adentro.',
+  'Te enviamos por correo el link para contratar, con tu precio.',
+  'Cargás los datos de facturación, aceptás los Términos y Condiciones y adherís la tarjeta: la primera cuota se cobra en ese paso.',
+  'Con el pago aprobado, preparamos tu sistema con tu logo y las compañías con las que trabajás.',
+  'Dentro de las 48 horas hábiles lo tenés operativo, y coordinamos el traspaso de tu cartera.',
 ]
 ---
 
 <Base
-  title="Listo, ya está en marcha | FidCore CRM"
-  description="Recibimos tu suscripción a FidCore CRM."
+  title="Recibimos tu solicitud | FidCore CRM"
+  description="Recibimos tu solicitud de FidCore CRM."
   noindex={true}
 >
   <main
@@ -46,9 +45,9 @@ const queSigue = [
           </span>
         </div>
 
-        <h1 class="titulo mt-7 text-d-sm sm:text-d-md">Listo, ya está en marcha.</h1>
+        <h1 class="titulo mt-7 text-d-sm sm:text-d-md">Recibimos tu solicitud.</h1>
         <p class="bajada mx-auto mt-5 text-center">
-          Recibimos tu suscripción. Ahora nos ponemos a preparar tu sistema.
+          Todavía no se cobró nada. Estos son los pasos que siguen.
         </p>
       </div>
 

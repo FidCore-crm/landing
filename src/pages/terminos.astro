@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import { TERMINOS_TITULO, TERMINOS_TEXTO } from '../content/terminos/texto'
+import { TERMINOS_VERSION } from '../content/terminos/version'
+
+/**
+ * Los Términos y Condiciones (bloque 4 de la auditoría del panel, punto 73):
+ * el mismo texto, versión y huella que acepta cada cliente en el CRM y en el
+ * link de adhesión del panel. `content/terminos/` es copia del CRM: no se
+ * edita acá.
+ *
+ * Formato mínimo del texto: `## ` títulos de cláusula, `- ` ítems, `**negrita**`
+ * y párrafos separados por una línea vacía (el mismo renderizador que el CRM y
+ * el panel).
+ */
+
+type Bloque =
+  | { tipo: 'titulo'; texto: string }
+  | { tipo: 'lista'; items: string[] }
+  | { tipo: 'parrafo'; texto: string }
+
+const bloques: Bloque[] = []
+for (const trozo of TERMINOS_TEXTO.split(/\n\s*\n/)) {
+  const lineas = trozo.split('\n').map((l) => l.trim()).filter(Boolean)
+  if (lineas.length === 0) continue
+  if (lineas[0].startsWith('## ')) {
+    bloques.push({ tipo: 'titulo', texto: lineas[0].slice(3) })
+    if (lineas.length > 1) bloques.push({ tipo: 'parrafo', texto: lineas.slice(1).join(' ') })
+  } else if (lineas.every((l) => l.startsWith('- '))) {
+    bloques.push({ tipo: 'lista', items: lineas.map((l) => l.slice(2)) })
+  } else {
+    bloques.push({ tipo: 'parrafo', texto: lineas.join(' ') })
+  }
+}
+
+/** `**negrita**` → partes alternadas: las impares van en negrita. */
+const partes = (texto: string) => texto.split(/\*\*(.+?)\*\*/g)
+---
+
+<Base
+  title="Términos y Condiciones | FidCore"
+  description="Términos y Condiciones de Licenciamiento y Contratación de FidCore CRM."
+  noindex={true}
+>
+  <Nav />
+  <main id="contenido" class="contenedor py-16 sm:py-20">
+    <article class="mx-auto max-w-3xl">
+      <h1 class="titulo text-d-sm sm:text-d-md">{TERMINOS_TITULO}</h1>
+      <p class="mt-4 text-sm text-slate-500">
+        Versión {TERMINOS_VERSION}. Se aceptan al contratar, en el link de adhesión, y al primer ingreso al sistema.
+      </p>
+
+      {
+        bloques.map((b) =>
+          b.tipo === 'titulo' ? (
+            <h2 class="subtitulo-legal">{b.texto}</h2>
+          ) : b.tipo === 'lista' ? (
+            <ul class="lista-legal">
+              {b.items.map((it) => (
+                <li>{partes(it).map((p, i) => (i % 2 === 1 ? <strong class="font-semibold text-white">{p}</strong> : p))}</li>
+              ))}
+            </ul>
+          ) : (
+            <p class="texto-legal">
+              {partes(b.texto).map((p, i) => (i % 2 === 1 ? <strong class="font-semibold text-white">{p}</strong> : p))}
+            </p>
+          ),
+        )
+      }
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .texto-legal {
+    @apply mt-4 text-base leading-relaxed text-slate-300;
+  }
+  .subtitulo-legal {
+    @apply mt-12 text-xl font-semibold text-white;
+  }
+  .lista-legal {
+    @apply mt-4 list-disc space-y-2.5 pl-5 text-base leading-relaxed text-slate-300 marker:text-naranja-500;
+  }
+</style>

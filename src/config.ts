@@ -3,9 +3,9 @@
  *
  * EL PRECIO YA NO SE MANTIENE ACÁ. La página lo pide al arrancar a
  * `GET /api/publico/precio` del panel, que devuelve
- * `configuracion_finanzas.precio_saas_publico_ars` — el mismo número con el
- * que se arma el preapproval de Mercado Pago. Lo que se anuncia y lo que se
- * cobra salen de la misma fila.
+ * `configuracion_finanzas.precio_saas_publico_ars` (Finanzas → «Precio en la
+ * página»). Es el precio de referencia: el de cada cliente va en su link de
+ * adhesión, que arma el administrador (decisión del 19/11/2026).
  *
  * Antes vivía sólo acá, y el comentario de este bloque avisaba de que había
  * que actualizarlo a mano y volver a publicar. Eso funciona hasta la primera
@@ -21,8 +21,10 @@ export const PRECIO_ARS = 69800
 /** Formateado para mostrar. Derivado, no lo escribas a mano en los componentes. */
 export const PRECIO_TEXTO = `$${PRECIO_ARS.toLocaleString('es-AR')}`
 
-/** Panel FidCore. Recibe el form de solicitud y devuelve el link de pago. */
-export const PANEL_URL = 'https://panel.fidcore.com.ar'
+/** Panel FidCore: da el precio de referencia y recibe el formulario de solicitud. */
+// PUBLIC_PANEL_URL sólo para probar contra un panel aislado (la vista previa de
+// prueba): sin la variable, la página publicada usa el panel real.
+export const PANEL_URL = import.meta.env.PUBLIC_PANEL_URL || 'https://panel.fidcore.com.ar'
 
 /**
  * WhatsApp de contacto, solo dígitos con código de país (ej: '5491155555555').
@@ -34,11 +36,12 @@ export const EMAIL_CONTACTO = 'info@fidcore.com.ar'
 
 /**
  * La contratación por la página: el precio, «De la decisión a operar», el
- * formulario con el pago por Mercado Pago y los botones que llevan ahí.
- * Escondida hasta tener los Términos y Condiciones (pedido del PAS, 13/11/2026:
- * «lo escondemos por el momento»). En true vuelve todo como estaba.
+ * formulario de solicitud y los botones que llevan ahí. Estuvo escondida desde
+ * el 13/11/2026 hasta tener los Términos y Condiciones (pedido del PAS: «lo
+ * escondemos por el momento»); vuelve con el bloque 4 (12/2026), con el
+ * formulario como solicitud sin cobro.
  */
-export const MOSTRAR_SUSCRIPCION = false
+export const MOSTRAR_SUSCRIPCION = true
 
 /** Correo de consulta, con el asunto puesto. */
 export const MAILTO_CONSULTA = `mailto:${EMAIL_CONTACTO}?subject=${encodeURIComponent('Consulta sobre FidCore')}`

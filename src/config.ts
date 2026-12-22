@@ -41,7 +41,9 @@ export const EMAIL_CONTACTO = 'info@fidcore.com.ar'
  * escondemos por el momento»); vuelve con el bloque 4 (12/2026), con el
  * formulario como solicitud sin cobro.
  */
-export const MOSTRAR_SUSCRIPCION = true
+// 22/12/2026: en `main` va en false —se publican los diferenciales y las capturas nuevas, la contratación sigue
+// escondida hasta que Mercado Pago y ARCA estén listos (decisión del PAS)—. En la rama `bloque4-contratacion`, true.
+export const MOSTRAR_SUSCRIPCION = false
 
 /** Correo de consulta, con el asunto puesto. */
 export const MAILTO_CONSULTA = `mailto:${EMAIL_CONTACTO}?subject=${encodeURIComponent('Consulta sobre FidCore')}`

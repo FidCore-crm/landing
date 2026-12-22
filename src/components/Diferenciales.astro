@@ -1,0 +1,244 @@
+---
+import { Icon } from 'astro-icon/components'
+
+/**
+ * Lo que distingue a FidCore (22/12/2026, pedido del dueño: «destacar las virtudes que lo diferencian: los portales,
+ * la automatización, el uso de la inteligencia artificial, la personalización y el sistema de comunicaciones»; y el
+ * comparador de renovaciones, «que el PAS va a saber apreciar si entiende a qué se hace alusión»).
+ *
+ * Reemplaza a «Lo esencial de la gestión» (Features.astro), cuyas cuatro tarjetas eran funciones que tiene cualquier
+ * sistema del rubro —y la cuarta prometía un cálculo de comisiones del productor que el CRM no hace—.
+ *
+ * REGLA, como en Funciones.astro: cada frase se verificó contra el código del CRM 1.1.97. Trampas conocidas:
+ *   · El comparador NO compara premio ni cuota: la póliza no los guarda.
+ *   · «Sin FidCore» vale sólo en equipo propio (en la nube hay una marca chica al pie): acá se dice «con tu marca».
+ *   · Los avisos al teléfono son del asegurado y del comercial, no del productor.
+ *   · La IA son cuatro usos y no hay chat.
+ * Las muestras usan datos de ejemplo.
+ */
+
+const diferenciales = [
+  {
+    icono: 'ph:git-diff',
+    eyebrow: 'Comparador de renovaciones',
+    titulo: 'Cada renovación, comparada con la póliza vigente.',
+    texto:
+      'Subís el PDF de la renovación que envía la compañía y el sistema lo compara con la póliza vigente. Antes de aprobarla ves el valor anterior y el nuevo de cada cambio.',
+    items: [
+      'Cobertura, sumas aseguradas, franquicia y responsabilidad civil',
+      'Adicionales, sublímites, exclusiones y cláusulas',
+      'Separa lo que endosaste en la vigencia de lo que cambió la compañía',
+      'El análisis queda guardado en la ficha de la nueva póliza',
+    ],
+  },
+  {
+    icono: 'ph:sparkle',
+    eyebrow: 'Inteligencia artificial',
+    titulo: 'Trabaja sobre tus documentos, no en un chat.',
+    texto:
+      'Lee el PDF de la compañía, completa la ficha y señala los datos a revisar. Nada se guarda sin tu aprobación, y todo se puede cargar en forma manual.',
+    items: [
+      'Pólizas, renovaciones y endosos desde el PDF',
+      'Importación de planillas con cualquier formato de columnas',
+      'Lectura de las planillas de comisiones para liquidar a tus comerciales',
+      'Funciona con tu propia clave, con el uso y su costo a la vista',
+    ],
+  },
+  {
+    icono: 'ph:devices',
+    eyebrow: 'Portales',
+    titulo: 'Tres portales, con tu marca y sin contraseña.',
+    texto:
+      'Asegurados, comerciales y empresas consultan lo suyo con un link personal. Lo que no les corresponde ver no sale del servidor.',
+    items: [
+      'Portal del Asegurado: pólizas, documentación, cupones, siniestros y denuncia precargada',
+      'Se instala en el teléfono y avisa cada novedad de la póliza o del siniestro',
+      'Portal del comercial: sus pólizas, sus comisiones y sus liquidaciones',
+      'Portal de empresas: las pólizas de la empresa, con descarga en Excel y de la documentación',
+    ],
+  },
+  {
+    icono: 'ph:lightning',
+    eyebrow: 'Automatización',
+    titulo: 'Lo que se repite, lo hace el sistema.',
+    texto:
+      'Los cambios de estado, los cupones de pago, las alertas y las copias de seguridad corren solos, sin que nadie tenga que acordarse.',
+    items: [
+      'Las pólizas programadas, renovadas y vencidas cambian de estado en su fecha',
+      'Cupones de pago en efectivo: calendario, tarea y aviso al asegurado',
+      'Alertas de pólizas sin renovar, siniestros sin movimiento y cotizaciones sin respuesta',
+      'Copia diaria en tu Google Drive y actualizaciones que vuelven atrás solas si algo falla',
+    ],
+  },
+  {
+    icono: 'ph:paper-plane-tilt',
+    eyebrow: 'Comunicaciones',
+    titulo: 'Un sistema de comunicaciones completo.',
+    texto:
+      'Los correos salen desde tu casilla, con tu marca y la documentación adjunta, y esperan 15 minutos antes de salir para que puedas frenarlos.',
+    items: [
+      'Siete correos automáticos al asegurado, cada uno con su activación',
+      'Campañas programadas por compañía, ramo, vencimiento o antigüedad del cliente',
+      'Aperturas y clics de cada envío, y baja de un clic en los masivos',
+      'Mensajes de WhatsApp con plantillas editables, desde cada ficha',
+    ],
+  },
+  {
+    icono: 'ph:palette',
+    eyebrow: 'Identidad de marca',
+    titulo: 'Tu marca en todo lo que ve el asegurado.',
+    texto:
+      'Correos, portales, formulario de denuncia y cotizaciones en PDF llevan tu logo y tu color; los correos y el portal, también tu matrícula.',
+    items: [
+      'Paleta de 48 colores o el color propio de tu marca',
+      'Logo, avatar y cuatro estilos de encabezado para los correos',
+      'Cotizaciones en PDF con tres modelos',
+      'Plantillas de correo y de WhatsApp editables',
+    ],
+  },
+]
+---
+
+<section id="diferenciales" class="seccion">
+  <div class="contenedor">
+    <div class="max-w-3xl">
+      <p class="eyebrow revelar">Lo que distingue a FidCore</p>
+      <h2 class="titulo-seccion mt-4 revelar" style="transition-delay: 70ms">
+        Más que un registro de pólizas.
+      </h2>
+      <p class="mt-4 max-w-2xl text-lg text-slate-400 revelar" style="transition-delay: 140ms">
+        El sistema compara, avisa, comunica y se presenta con tu marca. Esto es lo que hace distinto el trabajo diario.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 lg:grid-cols-2">
+      {
+        diferenciales.map((d, i) => (
+          <article class="panel-hover revelar flex flex-col p-6 sm:p-7" style={`transition-delay: ${80 + (i % 2) * 60}ms`}>
+            <div class="flex items-start gap-3.5">
+              <Icon name={d.icono} class="mt-1 h-5 w-5 shrink-0 text-naranja-500" />
+              <div>
+                <p class="font-mono text-2xs uppercase tracking-[0.14em] text-slate-500">{d.eyebrow}</p>
+                <h3 class="mt-1.5 font-display text-xl font-semibold text-white ancho-100">{d.titulo}</h3>
+                <p class="mt-2 text-sm text-slate-400">{d.texto}</p>
+              </div>
+            </div>
+
+            <ul class="mt-5 grid gap-2 pl-[2.125rem]">
+              {d.items.map((t) => (
+                <li class="flex gap-2.5 text-sm text-slate-300">
+                  <span class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-slate-500" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+
+            <!-- Una muestra chica de lo que hace, con datos de ejemplo. -->
+            <div class="muestra mt-6" aria-hidden="true">
+              {i === 0 && (
+                <div class="rounded-control border border-amber-400/20 bg-amber-400/[0.06] p-3">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="text-[11px] font-semibold text-amber-200">Análisis de cambios vs. póliza anterior</span>
+                    <span class="text-[10px] text-slate-400">3 cambios materiales · 1 ya asentado</span>
+                  </div>
+                  {[
+                    ['Franquicia', '4 %', '6 %', 'Cambio de la compañía'],
+                    ['Adicional granizo', 'Incluido', 'Quitado', 'Cambio de la compañía'],
+                    ['Suma asegurada', '$ 18.500.000', '$ 21.000.000', 'Endoso del 12/03'],
+                  ].map(([campo, antes, ahora, origen]) => (
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-lg bg-navy-950/60 px-2.5 py-1.5 text-[11px]">
+                      <span class="text-slate-200">{campo}</span>
+                      <span class="font-mono">
+                        <span class="text-slate-500 line-through">{antes}</span>
+                        <span class="text-slate-500"> → </span>
+                        <span class="text-white">{ahora}</span>
+                      </span>
+                      <span class={`w-full text-[10px] ${origen.startsWith('Endoso') ? 'text-emerald-300' : 'text-amber-300'}`}>{origen}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {i === 1 && (
+                <ul class="grid gap-1.5">
+                  {[
+                    ['DNI distinto del de la póliza anterior', 'A revisar', 'text-amber-300 bg-amber-400/10'],
+                    ['Cobertura que no está en tu catálogo', 'Crear', 'text-sky-300 bg-sky-400/10'],
+                    ['Vigencia, suma asegurada y bien asegurado', 'Leídos', 'text-emerald-300 bg-emerald-400/10'],
+                  ].map(([dato, estado, color]) => (
+                    <li class="flex items-center justify-between gap-3 rounded-control bg-navy-950/60 px-3 py-2">
+                      <span class="text-xs text-slate-200">{dato}</span>
+                      <span class={`shrink-0 rounded-pill px-2 py-0.5 font-mono text-[10px] ${color}`}>{estado}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {i === 2 && (
+                <div class="grid gap-2 sm:grid-cols-3">
+                  {[
+                    ['Asegurado', 'Tu póliza de Hogar ya está disponible'],
+                    ['Comercial', 'Se emitió tu liquidación de diciembre'],
+                    ['Empresa', 'Vencen 6 pólizas en enero'],
+                  ].map(([quien, aviso]) => (
+                    <div class="rounded-lg border border-white/10 bg-navy-950/70 p-2.5">
+                      <span class="block text-[10px] uppercase tracking-wide text-slate-500">{quien}</span>
+                      <span class="mt-1 block text-[11px] leading-snug text-slate-200">{aviso}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {i === 3 && (
+                <ul class="grid gap-2 border-l border-white/10 pl-4">
+                  {[
+                    ['Póliza 01-2045873 pasó a vigente', 'Automático'],
+                    ['Cupón de enero: tarea creada y aviso al asegurado', 'Automático'],
+                    ['Siniestro sin movimiento hace 30 días', 'Alerta'],
+                    ['Copia diaria subida a Google Drive', 'Automático'],
+                  ].map(([hecho, tipo]) => (
+                    <li class="relative">
+                      <span class="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full bg-naranja-500" />
+                      <span class="block text-xs text-slate-200">{hecho}</span>
+                      <span class={`block text-[10px] ${tipo === 'Alerta' ? 'text-amber-300' : 'text-slate-500'}`}>{tipo}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {i === 4 && (
+                <ul class="grid gap-1.5">
+                  {[
+                    ['Emisión de póliza · Fernández, Lucía', 'Sale en 12 min', 'No enviar'],
+                    ['Cupón disponible · Gómez, Martín', 'Enviado · abierto', ''],
+                    ['Campaña: vencimientos de enero', 'Programada 05/01 09:00', ''],
+                  ].map(([envio, estado, accion]) => (
+                    <li class="flex items-center justify-between gap-3 rounded-control bg-navy-950/60 px-3 py-2">
+                      <span class="text-xs text-slate-200">
+                        {envio}
+                        <span class="block text-[10px] text-slate-500">{estado}</span>
+                      </span>
+                      {accion && <span class="shrink-0 rounded-pill bg-white/[0.06] px-2 py-0.5 text-[10px] text-slate-300">{accion}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {i === 5 && (
+                <div class="rounded-control bg-navy-950/60 p-3">
+                  <div class="flex items-center gap-2.5 rounded-lg px-3 py-2.5" style="background: linear-gradient(120deg, #0f3d5e, #1c6a8f)">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[10px] font-bold text-[#0f3d5e]">SG</span>
+                    <span class="text-xs font-semibold text-white">
+                      Seguros García
+                      <span class="block text-[10px] font-normal text-white/75">Productor matriculado SSN N° 00000</span>
+                    </span>
+                  </div>
+                  <div class="mt-2.5 flex flex-wrap gap-1.5">
+                    {['#0f3d5e', '#7a1f3d', '#1f6f4a', '#b45309', '#4338ca', '#0e7490', '#475569'].map((c) => (
+                      <span class="h-4 w-4 rounded-full ring-1 ring-white/15" style={`background: ${c}`} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -141,8 +141,30 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
         .then((r) => (r.ok ? r.json() : null))
         .then((j) => {
           const precio = Number(j?.data?.precio_ars)
-          if (!Number.isFinite(precio) || precio <= 0) return
-          APLICAR(`$${precio.toLocaleString('es-AR')}`)
+          if (Number.isFinite(precio) && precio > 0) APLICAR(`$${precio.toLocaleString('es-AR')}`)
+          // Equipo propio (panel 0.58): las licencias tildadas para la página, si hay.
+          const PERIODOS = { MENSUAL: ['Licencia mensual', 'por mes'], SEMESTRAL: ['Licencia semestral', 'por 6 meses'], ANUAL: ['Licencia anual', 'por 12 meses'] }
+          const equipo = (Array.isArray(j?.data?.precios) ? j.data.precios : [])
+            .filter((p) => p?.modelo === 'APPLIANCE' && PERIODOS[p.periodo] && Number(p.precio_ars) > 0)
+          const caja = document.getElementById('precio-equipo'), lista = document.getElementById('precio-equipo-lista')
+          if (!caja || !lista || equipo.length === 0) return
+          lista.replaceChildren(...equipo.map((p) => {
+            const li = document.createElement('li')
+            li.className = 'rounded-lg p-5'
+            li.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,0.08)'
+            const titulo = document.createElement('p')
+            titulo.className = 'font-mono text-2xs uppercase tracking-[0.14em] text-slate-400'
+            titulo.textContent = PERIODOS[p.periodo][0]
+            const monto = document.createElement('p')
+            monto.className = 'mt-3 font-mono text-[30px] font-semibold leading-none text-white'
+            monto.textContent = `$${Number(p.precio_ars).toLocaleString('es-AR')}`
+            const pie = document.createElement('p')
+            pie.className = 'mt-2 text-sm text-slate-400'
+            pie.textContent = `${PERIODOS[p.periodo][1]}, IVA incluido`
+            li.append(titulo, monto, pie)
+            return li
+          }))
+          caja.hidden = false
         })
         .catch(() => {
           // El panel puede estar caído o el CORS mal configurado. La página ya

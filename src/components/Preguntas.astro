@@ -14,6 +14,7 @@ const preguntas = [
   {
     p: '¿Dónde se guarda la información?',
     r: 'En un servidor propio para cada productor, no compartido con otros. Todos los días se hace una copia de seguridad completa, que además se guarda en una cuenta de Google Drive que es tuya: el sistema sólo accede a los archivos que crea él. Si das de baja el servicio, la instalación se elimina y la copia de seguridad queda en tu cuenta de Google Drive.',
+    equipo: 'Con equipo propio, la información queda en el equipo de tu oficina, con la misma copia diaria en tu Google Drive.',
   },
   {
     p: '¿Puedo incorporar mi cartera actual?',
@@ -26,6 +27,7 @@ const preguntas = [
   {
     p: '¿Hay que instalar algo?',
     r: 'No. Se accede desde el navegador, en la computadora o en el teléfono.',
+    equipo: 'Con equipo propio, el sistema se instala en un equipo de tu oficina y se usa de la misma forma.',
   },
   {
     p: '¿Puedo sumar a mi equipo?',
@@ -33,7 +35,7 @@ const preguntas = [
   },
   {
     p: '¿Cuánto tarda la puesta en marcha?',
-    r: 'El sistema queda operativo dentro de las 48 horas de la contratación, con tu logo y las compañías con las que trabajás ya configuradas.',
+    r: 'El sistema queda operativo dentro de las 48 horas hábiles del primer pago, con tu logo y las compañías con las que trabajás ya configuradas.',
   },
 ]
 ---
@@ -58,7 +60,10 @@ const preguntas = [
                 class="mt-1 h-4 w-4 shrink-0 text-naranja-500 transition-transform duration-300 group-open:rotate-45"
               />
             </summary>
-            <p class="mt-3 max-w-lectura text-base text-slate-400">{item.r}</p>
+            <p class="mt-3 max-w-lectura text-base text-slate-400">
+              {item.r}
+              {item.equipo && <span data-equipo-propio hidden>{' ' + item.equipo}</span>}
+            </p>
           </details>
         ))
       }

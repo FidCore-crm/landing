@@ -9,11 +9,15 @@ import { CONTACTO_FALLBACK } from '../config'
  * en el link de adhesión, y esa vuelta es del panel (/adhesion/volver).
  */
 
-const queSigue = [
-  'Te enviamos por correo el link para contratar, con tu precio.',
-  'Cargás los datos de facturación, aceptás los Términos y Condiciones y adherís la tarjeta: la primera cuota se cobra en ese paso.',
-  'Con el pago aprobado, preparamos tu sistema con tu logo y las compañías con las que trabajás.',
-  'Dentro de las 48 horas hábiles lo tenés operativo, y coordinamos el traspaso de tu cartera.',
+// `equipo`: lo que cambia con equipo propio; se muestra sólo si el panel ofrece licencias (script de Base.astro).
+const queSigue: { texto: string; equipo?: string }[] = [
+  { texto: 'Te enviamos por correo el link para contratar, con tu precio.' },
+  {
+    texto: 'Cargás los datos de facturación, aceptás los Términos y Condiciones y adherís la tarjeta: la primera cuota se cobra en ese paso.',
+    equipo: 'Con equipo propio, pagás la licencia del período que elijas, sin débito automático.',
+  },
+  { texto: 'Con el pago aprobado, preparamos tu sistema con tu logo y las compañías con las que trabajás.' },
+  { texto: 'Dentro de las 48 horas hábiles del primer pago lo tenés operativo, y coordinamos el traspaso de tu cartera.' },
 ]
 ---
 
@@ -56,7 +60,10 @@ const queSigue = [
           queSigue.map((paso, i) => (
             <li class="flex items-start gap-3.5 px-5 py-4 sm:px-6">
               <span class="mt-0.5 font-mono text-sm font-medium text-naranja-500">{i + 1}</span>
-              <span class="text-base text-slate-300">{paso}</span>
+              <span class="text-base text-slate-300">
+                {paso.texto}
+                {paso.equipo && <span data-equipo-propio hidden>{' ' + paso.equipo}</span>}
+              </span>
             </li>
           ))
         }

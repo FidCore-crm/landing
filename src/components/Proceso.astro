@@ -13,6 +13,7 @@ const pasos = [
   {
     titulo: 'Recibís el link para contratar',
     texto: 'Con tu precio. Cargás tus datos de facturación, aceptás los términos y adherís la tarjeta al débito de Mercado Pago, donde se cobra la primera cuota.',
+    equipo: 'Con equipo propio, pagás la licencia del período que elijas, sin débito automático.',
   },
   {
     titulo: 'Te lo dejamos operativo',
@@ -42,7 +43,10 @@ const pasos = [
             <h3 class="mt-4 font-display text-xl font-semibold text-white ancho-100">
               {paso.titulo}
             </h3>
-            <p class="mt-2 text-sm text-slate-400">{paso.texto}</p>
+            <p class="mt-2 text-sm text-slate-400">
+              {paso.texto}
+              {paso.equipo && <span data-equipo-propio hidden>{' ' + paso.equipo}</span>}
+            </p>
           </li>
         ))
       }

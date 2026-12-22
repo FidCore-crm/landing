@@ -146,8 +146,11 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
           const PERIODOS = { MENSUAL: ['Licencia mensual', 'por mes'], SEMESTRAL: ['Licencia semestral', 'por 6 meses'], ANUAL: ['Licencia anual', 'por 12 meses'] }
           const equipo = (Array.isArray(j?.data?.precios) ? j.data.precios : [])
             .filter((p) => p?.modelo === 'APPLIANCE' && PERIODOS[p.periodo] && Number(p.precio_ars) > 0)
+          if (equipo.length === 0) return
+          // Los textos que sólo valen con equipo propio (preguntas, paso a paso, /gracias/) se muestran con la oferta.
+          document.querySelectorAll('[data-equipo-propio]').forEach((el) => { el.hidden = false })
           const caja = document.getElementById('precio-equipo'), lista = document.getElementById('precio-equipo-lista')
-          if (!caja || !lista || equipo.length === 0) return
+          if (!caja || !lista) return
           lista.replaceChildren(...equipo.map((p) => {
             const li = document.createElement('li')
             li.className = 'rounded-lg p-5'
@@ -160,7 +163,7 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
             monto.textContent = `$${Number(p.precio_ars).toLocaleString('es-AR')}`
             const pie = document.createElement('p')
             pie.className = 'mt-2 text-sm text-slate-400'
-            pie.textContent = `${PERIODOS[p.periodo][1]}, IVA incluido`
+            pie.textContent = `${PERIODOS[p.periodo][1]}, precio final`
             li.append(titulo, monto, pie)
             return li
           }))

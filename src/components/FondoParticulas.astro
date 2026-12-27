@@ -18,13 +18,17 @@
   const ctx = canvas?.getContext('2d')
   if (canvas && ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const telefono = matchMedia('(max-width: 767px)').matches
+    // Teléfono o pantalla táctil: 30 cuadros por segundo (27/12/2026, Lighthouse).
+    const liviano = telefono || matchMedia('(pointer: coarse)').matches
+    let impar = false
     let ancho = 0
     let alto = 0
     type Punto = { x: number; y: number; vy: number; vx: number; r: number; a: number; c: string; f: number }
     let puntos: Punto[] = []
 
     const armar = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // En el teléfono, a resolución normal: puntos de uno o dos píxeles, casi transparentes.
+      const dpr = liviano ? 1 : Math.min(window.devicePixelRatio || 1, 2)
       ancho = window.innerWidth
       alto = window.innerHeight
       canvas.width = Math.round(ancho * dpr)
@@ -44,6 +48,11 @@
 
     const cuadro = (t: number) => {
       if (document.hidden) return
+      impar = !impar
+      if (liviano && !impar) {
+        requestAnimationFrame(cuadro)
+        return
+      }
       ctx.clearRect(0, 0, ancho, alto)
       for (const p of puntos) {
         p.x += p.vx
@@ -62,7 +71,9 @@
     }
 
     armar()
-    requestAnimationFrame(cuadro)
+    // Arranca cuando la página terminó de cargar, para no competir con el primer texto.
+    if (document.readyState === 'complete') requestAnimationFrame(cuadro)
+    else window.addEventListener('load', () => requestAnimationFrame(cuadro), { once: true })
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) requestAnimationFrame(cuadro)
     })

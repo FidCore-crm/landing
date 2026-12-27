@@ -2,22 +2,33 @@
 import '../styles/global.css'
 import { PRECIO_TEXTO, PANEL_URL, MOSTRAR_SUSCRIPCION, WHATSAPP_MENSAJE } from '../config'
 import WhatsappFlotante from '../components/WhatsappFlotante.astro'
+import { DESCRIPCION_PORTADA, TITULO_PORTADA, grafo, paginaWeb, type Miga } from '../data/sitio'
 
 export interface Props {
   title?: string
   description?: string
   /** Las páginas secundarias (gracias, privacidad) no deben indexarse. */
   noindex?: boolean
+  /** Datos estructurados propios de la página (las preguntas frecuentes, por ejemplo); la organización, el sitio y el
+   * software van en todas. */
+  estructurados?: object[]
+  /** Migas de la página, de la portada a ella: van a los datos estructurados. */
+  migas?: Miga[]
 }
 
 const {
-  title = 'FidCore CRM | Sistema de gestión para productores asesores de seguros',
-  description = `Sistema de gestión para productores asesores de seguros. Clientes, pólizas, siniestros y renovaciones en un solo lugar, con portales para tus asegurados. La IA lee el PDF de la póliza y compara cada renovación con la vigente.${MOSTRAR_SUSCRIPCION ? ` Desde ${PRECIO_TEXTO} por mes.` : ''}`,
+  title = TITULO_PORTADA,
+  description = DESCRIPCION_PORTADA,
   noindex = false,
+  estructurados = [],
+  migas = [],
 } = Astro.props
 
 const canonica = new URL(Astro.url.pathname, Astro.site ?? 'https://fidcore.com.ar')
 const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
+// Las páginas con noindex no llevan datos estructurados: no van a aparecer en ningún resultado.
+// `<` escapado: un texto con «</script>» no puede cortar el bloque.
+const jsonLd = noindex ? null : JSON.stringify(grafo([...paginaWeb(Astro.url.pathname, title, description, migas), ...estructurados])).replace(/</g, '\\u003c')
 ---
 
 <!doctype html>
@@ -60,7 +71,7 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
     />
 
     <!-- OpenGraph y Twitter: el canal real de distribución es WhatsApp. -->
-    <meta property="og:site_name" content="FidCore CRM" />
+    <meta property="og:site_name" content="FidCore" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -74,6 +85,7 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImagen.href} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
 
   <body>
@@ -122,24 +134,29 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
        * número en el panel, la página lo muestra sin volver a publicarla. Si el panel contesta que no hay número, se
        * sacan el botón flotante y la línea del pie; si no contesta, queda el compilado.
        */
-      fetch(`${PANEL_URL}/api/publico/contacto`, { headers: { Accept: 'application/json' } })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => {
-          if (!j?.ok || !j.data) return
-          const wa = j.data.whatsapp_wa
-          if (!wa) {
-            document.querySelectorAll('[data-whatsapp]').forEach((el) => el.remove())
-            return
-          }
-          const href = `https://wa.me/${wa}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`
-          document.querySelectorAll('[data-whatsapp-link]').forEach((a) => a.setAttribute('href', href))
-          if (j.data.whatsapp_texto) {
-            document.querySelectorAll('[data-whatsapp-texto]').forEach((el) => { el.textContent = j.data.whatsapp_texto })
-          }
-        })
-        .catch(() => {
-          // Panel caído o un panel anterior a la 0.59.5: queda el número compilado, que es el mismo.
-        })
+      // Después de que carga la página: un pedido a otro servidor antes de eso compite con el primer texto en el
+      // teléfono (27/12/2026, Lighthouse).
+      const pedirContacto = () =>
+        fetch(`${PANEL_URL}/api/publico/contacto`, { headers: { Accept: 'application/json' } })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((j) => {
+            if (!j?.ok || !j.data) return
+            const wa = j.data.whatsapp_wa
+            if (!wa) {
+              document.querySelectorAll('[data-whatsapp]').forEach((el) => el.remove())
+              return
+            }
+            const href = `https://wa.me/${wa}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`
+            document.querySelectorAll('[data-whatsapp-link]').forEach((a) => a.setAttribute('href', href))
+            if (j.data.whatsapp_texto) {
+              document.querySelectorAll('[data-whatsapp-texto]').forEach((el) => { el.textContent = j.data.whatsapp_texto })
+            }
+          })
+          .catch(() => {
+            // Panel caído o un panel anterior a la 0.59.5: queda el número compilado, que es el mismo.
+          })
+      if (document.readyState === 'complete') pedirContacto()
+      else window.addEventListener('load', pedirContacto, { once: true })
     </script>
 
     <!-- Sin la suscripción a la vista no hay precio que actualizar: la página no le consulta nada al panel. -->
@@ -171,42 +188,46 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
       // formulario tiene de dónde leerlo aunque el fetch nunca vuelva.
       document.documentElement.dataset.precioTexto = PRECIO_TEXTO
 
-      fetch(`${PANEL_URL}/api/publico/precio`, { headers: { Accept: 'application/json' } })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => {
-          const precio = Number(j?.data?.precio_ars)
-          if (Number.isFinite(precio) && precio > 0) APLICAR(`$${precio.toLocaleString('es-AR')}`)
-          // Equipo propio (panel 0.58): las licencias tildadas para la página, si hay.
-          const PERIODOS = { MENSUAL: ['Licencia mensual', 'por mes'], SEMESTRAL: ['Licencia semestral', 'por 6 meses'], ANUAL: ['Licencia anual', 'por 12 meses'] }
-          const equipo = (Array.isArray(j?.data?.precios) ? j.data.precios : [])
-            .filter((p) => p?.modelo === 'APPLIANCE' && PERIODOS[p.periodo] && Number(p.precio_ars) > 0)
-          if (equipo.length === 0) return
-          // Los textos que sólo valen con equipo propio (preguntas, paso a paso, /gracias/) se muestran con la oferta.
-          document.querySelectorAll('[data-equipo-propio]').forEach((el) => { el.hidden = false })
-          const caja = document.getElementById('precio-equipo'), lista = document.getElementById('precio-equipo-lista')
-          if (!caja || !lista) return
-          lista.replaceChildren(...equipo.map((p) => {
-            const li = document.createElement('li')
-            li.className = 'rounded-lg p-5'
-            li.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,0.08)'
-            const titulo = document.createElement('p')
-            titulo.className = 'font-mono text-2xs uppercase tracking-[0.14em] text-slate-400'
-            titulo.textContent = PERIODOS[p.periodo][0]
-            const monto = document.createElement('p')
-            monto.className = 'mt-3 font-mono text-[30px] font-semibold leading-none text-white'
-            monto.textContent = `$${Number(p.precio_ars).toLocaleString('es-AR')}`
-            const pie = document.createElement('p')
-            pie.className = 'mt-2 text-sm text-slate-400'
-            pie.textContent = `${PERIODOS[p.periodo][1]}, precio final`
-            li.append(titulo, monto, pie)
-            return li
-          }))
-          caja.hidden = false
-        })
-        .catch(() => {
-          // El panel puede estar caído o el CORS mal configurado. La página ya
-          // muestra el precio compilado: no hay nada que avisarle al visitante.
-        })
+      // Después de que carga la página, como el contacto: antes, competía con el primer texto en el teléfono.
+      const pedirPrecio = () =>
+        fetch(`${PANEL_URL}/api/publico/precio`, { headers: { Accept: 'application/json' } })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((j) => {
+            const precio = Number(j?.data?.precio_ars)
+            if (Number.isFinite(precio) && precio > 0) APLICAR(`$${precio.toLocaleString('es-AR')}`)
+            // Equipo propio (panel 0.58): las licencias tildadas para la página, si hay.
+            const PERIODOS = { MENSUAL: ['Licencia mensual', 'por mes'], SEMESTRAL: ['Licencia semestral', 'por 6 meses'], ANUAL: ['Licencia anual', 'por 12 meses'] }
+            const equipo = (Array.isArray(j?.data?.precios) ? j.data.precios : [])
+              .filter((p) => p?.modelo === 'APPLIANCE' && PERIODOS[p.periodo] && Number(p.precio_ars) > 0)
+            if (equipo.length === 0) return
+            // Los textos que sólo valen con equipo propio (preguntas, paso a paso, /gracias/) se muestran con la oferta.
+            document.querySelectorAll('[data-equipo-propio]').forEach((el) => { el.hidden = false })
+            const caja = document.getElementById('precio-equipo'), lista = document.getElementById('precio-equipo-lista')
+            if (!caja || !lista) return
+            lista.replaceChildren(...equipo.map((p) => {
+              const li = document.createElement('li')
+              li.className = 'rounded-lg p-5'
+              li.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,0.08)'
+              const titulo = document.createElement('p')
+              titulo.className = 'font-mono text-2xs uppercase tracking-[0.14em] text-slate-400'
+              titulo.textContent = PERIODOS[p.periodo][0]
+              const monto = document.createElement('p')
+              monto.className = 'mt-3 font-mono text-[30px] font-semibold leading-none text-white'
+              monto.textContent = `$${Number(p.precio_ars).toLocaleString('es-AR')}`
+              const pie = document.createElement('p')
+              pie.className = 'mt-2 text-sm text-slate-400'
+              pie.textContent = `${PERIODOS[p.periodo][1]}, precio final`
+              li.append(titulo, monto, pie)
+              return li
+            }))
+            caja.hidden = false
+          })
+          .catch(() => {
+            // El panel puede estar caído o el CORS mal configurado. La página ya
+            // muestra el precio compilado: no hay nada que avisarle al visitante.
+          })
+      if (document.readyState === 'complete') pedirPrecio()
+      else window.addEventListener('load', pedirPrecio, { once: true })
     </script>
     )}
   </body>

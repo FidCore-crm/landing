@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import { paginasIndexables } from '../data/sitio'
+
+/**
+ * La página de error propia (27/12/2026): antes, una dirección mal escrita mostraba la de GitHub. GitHub Pages la sirve
+ * sola para cualquier dirección que no existe, con el código 404, así que Google no la confunde con una página real.
+ */
+const otras = paginasIndexables.filter((p) => p.ruta !== '/')
+---
+
+<Base title="Página no encontrada | FidCore" description="La dirección no corresponde a ninguna página de FidCore." noindex={true}>
+  <Nav />
+  <main id="contenido" class="contenedor py-24 sm:py-32">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="titulo mt-4 text-d-sm sm:text-d-md">Esta página no existe.</h1>
+      <p class="mx-auto mt-5 max-w-lectura text-lg text-slate-400">La dirección puede estar mal escrita o haber cambiado.</p>
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn-primario">Ir al inicio</a>
+        <a href="/#funciones" class="btn-secundario">Ver las funciones</a>
+      </div>
+      {
+        otras.length > 0 && (
+          <ul class="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {otras.map((p) => (
+              <li>
+                <a href={p.ruta} class="text-sm text-slate-400 transition-colors hover:text-white">
+                  {p.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </main>
+  <Footer />
+</Base>

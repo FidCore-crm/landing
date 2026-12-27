@@ -14,6 +14,8 @@ import Preguntas from '../components/Preguntas.astro'
 import FormContacto from '../components/FormContacto.astro'
 import Footer from '../components/Footer.astro'
 import { MOSTRAR_SUSCRIPCION } from '../config'
+import { preguntas } from '../data/contenido'
+import { preguntasFrecuentes } from '../data/sitio'
 
 /**
  * Las secciones ya no son bandas de color alternadas: comparten el mismo fondo
@@ -23,7 +25,7 @@ import { MOSTRAR_SUSCRIPCION } from '../config'
  */
 ---
 
-<Base>
+<Base estructurados={[preguntasFrecuentes('/', preguntas)]}>
   <FondoParticulas />
   <Nav />
   <main id="contenido">

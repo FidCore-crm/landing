@@ -1,0 +1,28 @@
+name: Vigilar la página publicada
+
+# Una vez por semana (lunes 9:00 de Argentina) se revisa fidcore.com.ar como la ve Google: robots.txt, mapa del sitio,
+# que cada página responda sin noindex, redirecciones, 404 y certificado. Si falla, GitHub avisa por correo.
+# Ojo: en un repositorio público GitHub apaga los trabajos programados después de 60 días sin cambios; si llega ese
+# aviso, se reactiva desde la pestaña Actions.
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Revisar la página publicada
+        run: node scripts/verificar-en-vivo.mjs 3

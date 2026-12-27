@@ -24,22 +24,32 @@
   const ctx = canvas?.getContext('2d')
   if (canvas && ctx) {
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Teléfono o pantalla táctil: menos nodos y 30 cuadros por segundo.
+    const liviano = matchMedia('(max-width: 767px), (pointer: coarse)').matches
+    // Las líneas se agrupan por intensidad y se trazan juntas: una pasada por grupo en vez de una por línea. Con
+    // cientos de líneas por cuadro, cada `stroke()` y cada color armado como texto costaban más que el dibujo.
+    const NIVELES = 8
     let ancho = 0
     let alto = 0
     let nodos: Nodo[] = []
     let pulsos: Pulso[] = []
     const puntero = { x: -9999, y: -9999 }
     const DIST = 150
+    const GRIS: string[] = []
+    const NARANJA: string[] = []
+    const PUNTERO: string[] = []
 
     const armar = () => {
       const rect = canvas.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // En el teléfono, a resolución normal: son líneas casi transparentes y el doble de píxeles se pagaba en cada cuadro.
+      const dpr = liviano ? 1 : Math.min(window.devicePixelRatio || 1, 2)
       ancho = rect.width
       alto = rect.height
       canvas.width = Math.round(ancho * dpr)
       canvas.height = Math.round(alto * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const cantidad = Math.round(Math.min(150, Math.max(45, (ancho * alto) / 8500)))
+      // En el teléfono, 36 como máximo: las líneas crecen con el cuadrado de los nodos (27/12/2026, Lighthouse).
+      const cantidad = Math.round(Math.min(liviano ? 36 : 150, Math.max(liviano ? 30 : 45, (ancho * alto) / 8500)))
       const angosto = ancho < 1024
       nodos = Array.from({ length: cantidad }, () => {
         // Sesgo a la derecha en pantallas anchas: el texto queda más limpio.
@@ -71,8 +81,11 @@
         }
       }
 
-      // Líneas entre nodos cercanos.
-      ctx.lineWidth = 1
+      // Líneas entre nodos cercanos, agrupadas por color e intensidad.
+      const grises: Path2D[] = Array.from({ length: NIVELES }, () => new Path2D())
+      const naranjas: Path2D[] = Array.from({ length: NIVELES }, () => new Path2D())
+      const alPuntero: Path2D[] = Array.from({ length: NIVELES }, () => new Path2D())
+      const DIST2 = DIST * DIST
       for (let i = 0; i < nodos.length; i++) {
         const a = nodos[i]
         for (let j = i + 1; j < nodos.length; j++) {
@@ -80,14 +93,12 @@
           const dx = a.x - b.x
           const dy = a.y - b.y
           const d2 = dx * dx + dy * dy
-          if (d2 > DIST * DIST) continue
+          if (d2 > DIST2) continue
           const cerca = 1 - Math.sqrt(d2) / DIST
-          ctx.strokeStyle =
-            a.naranja || b.naranja ? `rgba(255,139,51,${0.22 * cerca})` : `rgba(148,163,184,${0.16 * cerca})`
-          ctx.beginPath()
-          ctx.moveTo(a.x, a.y)
-          ctx.lineTo(b.x, b.y)
-          ctx.stroke()
+          const nivel = Math.min(NIVELES - 1, Math.floor(cerca * NIVELES))
+          const camino = a.naranja || b.naranja ? naranjas[nivel] : grises[nivel]
+          camino.moveTo(a.x, a.y)
+          camino.lineTo(b.x, b.y)
           // De vez en cuando, un aviso sale de un nodo naranja por esta línea.
           if (!quieto && (a.naranja || b.naranja) && pulsos.length < 6 && Math.random() < 0.0009) {
             pulsos.push(a.naranja ? { a, b, t: 0 } : { a: b, b: a, t: 0 })
@@ -99,12 +110,21 @@
         const p2 = px * px + py * py
         if (p2 < 180 * 180) {
           const cerca = 1 - Math.sqrt(p2) / 180
-          ctx.strokeStyle = `rgba(255,139,51,${0.35 * cerca})`
-          ctx.beginPath()
-          ctx.moveTo(a.x, a.y)
-          ctx.lineTo(puntero.x, puntero.y)
-          ctx.stroke()
+          const camino = alPuntero[Math.min(NIVELES - 1, Math.floor(cerca * NIVELES))]
+          camino.moveTo(a.x, a.y)
+          camino.lineTo(puntero.x, puntero.y)
         }
+      }
+      ctx.lineWidth = 1
+      for (let k = 0; k < NIVELES; k++) {
+        // El centro de cada tramo de intensidad: el mismo tono que antes, en 8 escalones.
+        const cerca = (k + 0.5) / NIVELES
+        ctx.strokeStyle = GRIS[k] ?? (GRIS[k] = `rgba(148,163,184,${(0.16 * cerca).toFixed(3)})`)
+        ctx.stroke(grises[k])
+        ctx.strokeStyle = NARANJA[k] ?? (NARANJA[k] = `rgba(255,139,51,${(0.22 * cerca).toFixed(3)})`)
+        ctx.stroke(naranjas[k])
+        ctx.strokeStyle = PUNTERO[k] ?? (PUNTERO[k] = `rgba(255,139,51,${(0.35 * cerca).toFixed(3)})`)
+        ctx.stroke(alPuntero[k])
       }
 
       // Pulsos viajando.
@@ -146,16 +166,19 @@
     } else {
       let visible = true
       let corriendo = false
+      let impar = false
+      const cargadaPagina = () => document.readyState === 'complete'
       const cuadro = (t: number) => {
         if (!visible || document.hidden) {
           corriendo = false
           return
         }
-        dibujar(t)
+        impar = !impar
+        if (!liviano || impar) dibujar(t)
         requestAnimationFrame(cuadro)
       }
       const arrancar = () => {
-        if (corriendo || !visible || document.hidden) return
+        if (corriendo || !visible || document.hidden || !cargadaPagina()) return
         corriendo = true
         requestAnimationFrame(cuadro)
       }
@@ -190,7 +213,10 @@
           armar()
         }, 200)
       })
-      arrancar()
+      // Arranca cuando la página terminó de cargar: antes competía con el primer texto en el teléfono. Hasta ahí se ve
+      // el fondo de la sección, sin la red.
+      if (cargadaPagina()) arrancar()
+      else window.addEventListener('load', arrancar, { once: true })
     }
   }
 </script>

@@ -7,6 +7,8 @@ export default defineConfig({
   site: 'https://fidcore.com.ar',
   // La barra de desarrollo tapa el pie de la página en las capturas.
   devToolbar: { enabled: false },
+  // Los estilos van dentro de cada página: en el teléfono, dos archivos aparte retrasaban el primer texto (27/12/2026).
+  build: { inlineStylesheets: 'always' },
   integrations: [
     tailwind({
       // Los estilos base se importan desde src/styles/global.css, que además

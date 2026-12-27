@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import FondoParticulas from '../components/FondoParticulas.astro'
+import Captura from '../components/Captura.astro'
+import Preguntas from '../components/Preguntas.astro'
+import Contacto from '../components/Contacto.astro'
+import { Icon } from 'astro-icon/components'
+import { paginasDeFunciones, paginaPorSlug, type PaginaFuncion } from '../data/funciones'
+import { preguntasFrecuentes } from '../data/sitio'
+
+/**
+ * Una página por función (27/12/2026): /renovaciones-de-polizas/, /portal-del-asegurado/, etc. El contenido vive en
+ * src/data/funciones.ts; esto es sólo cómo se dibuja. La estructura es la de la portada —etiqueta, titular, bajada,
+ * captura— y abajo el detalle por secciones, las preguntas propias de la página y las otras funciones.
+ */
+export function getStaticPaths() {
+  return paginasDeFunciones.map((p) => ({ params: { slug: p.slug } }))
+}
+
+const p = paginaPorSlug(Astro.params.slug!) as PaginaFuncion
+const relacionadas = p.relacionadas.map((s) => paginaPorSlug(s)).filter((x): x is PaginaFuncion => Boolean(x))
+const migas = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: p.nombre, ruta: `/${p.slug}/` },
+]
+---
+
+<Base
+  title={p.titulo}
+  description={p.descripcion}
+  migas={migas}
+  estructurados={p.preguntas.length > 0 ? [preguntasFrecuentes(`/${p.slug}/`, p.preguntas)] : []}
+>
+  <FondoParticulas />
+  <Nav />
+  <main id="contenido">
+    <section class="relative">
+      <div class="contenedor pb-12 pt-10 lg:pb-16 lg:pt-14">
+        <nav aria-label="Ubicación" class="mb-8">
+          <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-400">
+            <li><a href="/" class="transition-colors hover:text-white">Inicio</a></li>
+            <li aria-hidden="true" class="text-slate-600">/</li>
+            <li aria-current="page" class="text-slate-300">{p.nombre}</li>
+          </ol>
+        </nav>
+        <div class="max-w-4xl">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1 class="titulo mt-5 text-d-sm sm:text-d-md">{p.h1}</h1>
+          <p class="bajada mt-6">{p.bajada}</p>
+        </div>
+        <div class="mt-12 lg:mt-14">
+          <Captura archivo={p.captura.archivo} alt={p.captura.alt} primera />
+        </div>
+      </div>
+    </section>
+
+    {
+      p.secciones.map((s, i) => (
+        <section class="relative">
+          <div class="contenedor">
+            <div class="filete" />
+          </div>
+          <div class="contenedor py-16 lg:py-24">
+            {/* Con captura: texto y captura lado a lado, alternando. Sin captura: el título a la izquierda y el texto a la
+                derecha, como las secciones de la portada; a lo ancho dejaba media pantalla vacía. */}
+            <div
+              class={
+                s.captura
+                  ? 'grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14'
+                  : 'grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14'
+              }
+            >
+              {!s.captura && <h2 class="titulo-seccion">{s.titulo}</h2>}
+              <div class={s.captura && i % 2 === 1 ? 'lg:order-2' : ''}>
+                {s.captura && <h2 class="titulo-seccion">{s.titulo}</h2>}
+                {s.parrafos.map((t, k) => (
+                  <p class={`${s.captura || k > 0 ? 'mt-5' : 'lg:mt-1'} max-w-lectura text-lg leading-relaxed text-slate-400`}>{t}</p>
+                ))}
+                {s.items && (
+                  <ul class="mt-7 grid gap-3">
+                    {s.items.map((t) => (
+                      <li class="flex gap-3 text-base text-slate-300">
+                        <Icon name="ph:check-bold" class="mt-1 h-4 w-4 shrink-0 text-naranja-500" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              {s.captura && (
+                <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
+                  <Captura archivo={s.captura.archivo} alt={s.captura.alt} sizes="(min-width: 1024px) 560px, 92vw" />
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+
+    {
+      p.preguntas.length > 0 && (
+        <>
+          <div class="contenedor">
+            <div class="filete" />
+          </div>
+          <Preguntas lista={p.preguntas} titulo="Preguntas frecuentes." mas={{ href: '/preguntas-frecuentes/', texto: 'Todas las preguntas' }} />
+        </>
+      )
+    }
+
+    {
+      relacionadas.length > 0 && (
+        <section>
+          <div class="contenedor">
+            <div class="filete" />
+          </div>
+          <div class="contenedor py-16 lg:py-24">
+            <h2 class="titulo-seccion">Otras funciones.</h2>
+            <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {relacionadas.map((r) => (
+                <li>
+                  <a href={`/${r.slug}/`} class="panel-hover group flex h-full flex-col p-6">
+                    <span class="font-mono text-2xs uppercase tracking-[0.14em] text-slate-400">{r.eyebrow}</span>
+                    <span class="mt-2 font-display text-xl font-semibold text-white ancho-100">{r.nombre}</span>
+                    <span class="mt-2 text-sm text-slate-400">{r.descripcion}</span>
+                    <span class="mt-4 text-sm font-medium text-naranja-400 transition-colors group-hover:text-naranja-300">Ver →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    <Contacto />
+  </main>
+  <Footer />
+</Base>

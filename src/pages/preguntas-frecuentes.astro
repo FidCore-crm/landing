@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import FondoParticulas from '../components/FondoParticulas.astro'
+import Preguntas from '../components/Preguntas.astro'
+import Contacto from '../components/Contacto.astro'
+import { gruposDePreguntas } from '../data/contenido'
+import { DESCRIPCION_PREGUNTAS, TITULO_PREGUNTAS, preguntasFrecuentes } from '../data/sitio'
+
+/**
+ * Todas las preguntas generales, por tema (27/12/2026). Las marca como FAQPage sólo esta página: Google pide marcar
+ * una vez cada pregunta, y la portada muestra un extracto con un enlace acá. Las de cada función están en su página.
+ */
+const todas = gruposDePreguntas.flatMap((g) => g.preguntas)
+const migas = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Preguntas frecuentes', ruta: '/preguntas-frecuentes/' },
+]
+---
+
+<Base
+  title={TITULO_PREGUNTAS}
+  description={DESCRIPCION_PREGUNTAS}
+  migas={migas}
+  estructurados={[preguntasFrecuentes('/preguntas-frecuentes/', todas)]}
+>
+  <FondoParticulas />
+  <Nav />
+  <main id="contenido">
+    <section class="contenedor pb-4 pt-10 lg:pt-14">
+      <nav aria-label="Ubicación" class="mb-8">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-400">
+          <li><a href="/" class="transition-colors hover:text-white">Inicio</a></li>
+          <li aria-hidden="true" class="text-slate-600">/</li>
+          <li aria-current="page" class="text-slate-300">Preguntas frecuentes</li>
+        </ol>
+      </nav>
+      <h1 class="titulo text-d-sm sm:text-d-md">Preguntas frecuentes sobre FidCore.</h1>
+    </section>
+    {gruposDePreguntas.map((g) => <Preguntas lista={g.preguntas} titulo={g.titulo} id={g.id} />)}
+    <Contacto />
+  </main>
+  <Footer />
+</Base>

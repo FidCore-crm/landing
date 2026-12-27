@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 import { EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, PRECIO_TEXTO, WHATSAPP_NUMERO, WHATSAPP_TEXTO } from '../config'
-import { areas, diferenciales, preguntas } from '../data/contenido'
+import { areas, diferenciales, gruposDePreguntas, preguntas } from '../data/contenido'
 import { paginasIndexables, url } from '../data/sitio'
 
 /**
@@ -21,6 +21,8 @@ export const GET: APIRoute = () => {
     '',
     `Sitio: ${url('/')}. Hecho en Argentina.`,
     '',
+    `El texto completo de cada página está en ${url('/llms-full.txt')}.`,
+    '',
     '## Lo que distingue a FidCore',
     '',
     ...diferenciales.flatMap((d) => [`### ${d.eyebrow}: ${d.titulo}`, '', d.texto, '', ...d.items.map((i) => `- ${i}`), '']),
@@ -30,7 +32,7 @@ export const GET: APIRoute = () => {
     '',
     '## Preguntas frecuentes',
     '',
-    ...preguntas.flatMap((q) => [`### ${q.p}`, '', q.r, '']),
+    ...gruposDePreguntas.flatMap((g) => g.preguntas).flatMap((q) => [`### ${q.p}`, '', q.r, '']),
     ...(MOSTRAR_SUSCRIPCION ? ['## Precio', '', `Desde ${PRECIO_TEXTO} por mes.`, ''] : []),
     '## Páginas',
     '',

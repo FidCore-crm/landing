@@ -1,0 +1,35 @@
+---
+/**
+ * Una captura del sistema en su ventana, como en el carrusel de la portada: las de public/producto/, con las
+ * versiones de 800 y 1400 px (scripts/capturas-livianas.mjs) para que el teléfono baje la que le sirve.
+ */
+export interface Props {
+  archivo: string
+  alt: string
+  /** La primera de la página: se pide enseguida. El resto, al acercarse. */
+  primera?: boolean
+  /** Ancho que ocupa en pantalla, para que el navegador elija la versión. */
+  sizes?: string
+}
+const { archivo, alt, primera = false, sizes = '(min-width: 1280px) 1100px, 92vw' } = Astro.props
+---
+
+<figure class="panel overflow-hidden shadow-2xl shadow-navy-950/60">
+  <div class="flex items-center gap-1.5 border-b border-white/[0.07] bg-navy-950/70 px-4 py-2.5" aria-hidden="true">
+    <span class="h-2 w-2 rounded-full bg-white/15"></span>
+    <span class="h-2 w-2 rounded-full bg-white/15"></span>
+    <span class="h-2 w-2 rounded-full bg-white/15"></span>
+  </div>
+  <img
+    src={`/producto/${archivo}.webp`}
+    srcset={`/producto/${archivo}-800.webp 800w, /producto/${archivo}-1400.webp 1400w, /producto/${archivo}.webp 2200w`}
+    sizes={sizes}
+    alt={alt}
+    width="2200"
+    height="1375"
+    loading={primera ? 'eager' : 'lazy'}
+    fetchpriority={primera ? 'low' : undefined}
+    decoding="async"
+    class="block h-auto w-full"
+  />
+</figure>

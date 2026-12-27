@@ -171,6 +171,7 @@ for (const d of enMapa) {
 }
 
 // ── Resumen para las IA, página de error e íconos ──────────────────────────────────────────────────────────────────
+if (!existe(path.join(DIST, 'llms-full.txt'))) error('Falta llms-full.txt')
 if (!existe(path.join(DIST, 'llms.txt'))) error('Falta llms.txt')
 else {
   const l = leer(path.join(DIST, 'llms.txt'))

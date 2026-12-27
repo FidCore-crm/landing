@@ -1,5 +1,6 @@
 ---
 import { diferenciales } from '../data/contenido'
+import { paginaPorSlug } from '../data/funciones'
 import { Icon } from 'astro-icon/components'
 
 /**
@@ -53,6 +54,11 @@ import { Icon } from 'astro-icon/components'
                 </li>
               ))}
             </ul>
+            {d.pagina && paginaPorSlug(d.pagina) && (
+              <a href={`/${d.pagina}/`} class="mt-4 pl-[2.125rem] text-sm font-medium text-slate-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60">
+                {paginaPorSlug(d.pagina)!.nombre} →
+              </a>
+            )}
 
             <!-- Una muestra chica de lo que hace, con datos de ejemplo. -->
             <div class="muestra mt-6" aria-hidden="true">

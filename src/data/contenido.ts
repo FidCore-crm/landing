@@ -16,8 +16,8 @@
  */
 
 export type Pregunta = { p: string; r: string; equipo?: string }
-export type Area = { icono: string; titulo: string; resumen: string; items: string[] }
-export type Diferencial = { icono: string; eyebrow: string; titulo: string; texto: string; items: string[] }
+export type Area = { icono: string; titulo: string; resumen: string; items: string[]; /** Su página (/<slug>/). */ pagina?: string }
+export type Diferencial = { icono: string; eyebrow: string; titulo: string; texto: string; items: string[]; /** Su página (/<slug>/). */ pagina?: string }
 export type Pantalla = { archivo: string; titulo: string; texto: string }
 export type Paso = { titulo: string; texto: string }
 
@@ -62,6 +62,7 @@ export const areas: Area[] = [
   {
     icono: 'ph:sparkle',
     titulo: 'Carga de pólizas',
+    pagina: 'carga-de-polizas-con-ia',
     resumen: 'Desde el PDF o en forma masiva',
     items: [
       'Importador con inteligencia artificial',
@@ -75,6 +76,7 @@ export const areas: Area[] = [
   {
     icono: 'ph:file-text',
     titulo: 'Ciclo de la póliza',
+    pagina: 'renovaciones-de-polizas',
     resumen: 'De la emisión a la baja',
     items: [
       'Endosos con su detalle',
@@ -88,6 +90,7 @@ export const areas: Area[] = [
   {
     icono: 'ph:bell-ringing',
     titulo: 'Vencimientos',
+    pagina: 'renovaciones-de-polizas',
     resumen: 'Seguimiento anticipado',
     items: [
       'Tablero a 7, 15 y 30 días',
@@ -98,6 +101,7 @@ export const areas: Area[] = [
   {
     icono: 'ph:warning-octagon',
     titulo: 'Siniestros',
+    pagina: 'gestion-de-siniestros',
     resumen: 'De la denuncia al cierre',
     items: [
       'Número de caso interno',
@@ -111,6 +115,7 @@ export const areas: Area[] = [
   {
     icono: 'ph:user-circle',
     titulo: 'Portal del Asegurado',
+    pagina: 'portal-del-asegurado',
     resumen: 'Autogestión para tus clientes',
     items: [
       'Acceso sin contraseña',
@@ -137,6 +142,7 @@ export const areas: Area[] = [
   {
     icono: 'ph:target',
     titulo: 'Gestión comercial',
+    pagina: 'gestion-comercial',
     resumen: 'Del prospecto a la póliza',
     items: [
       'Leads y oportunidades',
@@ -160,6 +166,7 @@ export const areas: Area[] = [
   {
     icono: 'ph:check-square',
     titulo: 'Operación diaria',
+    pagina: 'comunicaciones-con-asegurados',
     resumen: 'Tareas y avisos',
     items: [
       'Tareas recurrentes',
@@ -210,6 +217,7 @@ export const diferenciales: Diferencial[] = [
   {
     icono: 'ph:git-diff',
     eyebrow: 'Comparador de renovaciones',
+    pagina: 'renovaciones-de-polizas',
     titulo: 'Cada renovación, comparada con la póliza vigente.',
     texto:
       'Subís el PDF de la renovación que envía la compañía y el sistema lo compara con la póliza vigente. Antes de aprobarla ves el valor anterior y el nuevo de cada cambio.',
@@ -223,6 +231,7 @@ export const diferenciales: Diferencial[] = [
   {
     icono: 'ph:sparkle',
     eyebrow: 'Inteligencia artificial',
+    pagina: 'carga-de-polizas-con-ia',
     titulo: 'Trabaja sobre tus documentos, no en un chat.',
     texto:
       'Lee el PDF de la compañía, completa la ficha y señala los datos a revisar. Nada se guarda sin tu aprobación, y todo se puede cargar en forma manual.',
@@ -236,6 +245,7 @@ export const diferenciales: Diferencial[] = [
   {
     icono: 'ph:devices',
     eyebrow: 'Portales',
+    pagina: 'portal-del-asegurado',
     titulo: 'Tres portales, con tu marca y sin contraseña.',
     texto:
       'Asegurados, comerciales y empresas consultan lo suyo con un link personal. Lo que no les corresponde ver no sale del servidor.',
@@ -249,6 +259,7 @@ export const diferenciales: Diferencial[] = [
   {
     icono: 'ph:lightning',
     eyebrow: 'Automatización',
+    pagina: 'crm-para-productores-de-seguros',
     titulo: 'Lo que se repite, lo hace el sistema.',
     texto:
       'Los cambios de estado, los cupones de pago, las alertas y las copias de seguridad corren solos, sin que nadie tenga que acordarse.',
@@ -262,11 +273,14 @@ export const diferenciales: Diferencial[] = [
   {
     icono: 'ph:paper-plane-tilt',
     eyebrow: 'Comunicaciones',
+    pagina: 'comunicaciones-con-asegurados',
     titulo: 'Un sistema de comunicaciones completo.',
     texto:
       'Los correos salen desde tu casilla, con tu marca y la documentación adjunta, y esperan 15 minutos antes de salir para que puedas frenarlos.',
     items: [
-      'Siete correos automáticos al asegurado, cada uno con su activación',
+      // Ocho (verificado 27/12/2026 en configuracion/comunicaciones del CRM 1.1.102): bienvenida, emisión, renovación,
+      // cupón, baja por cancelación, baja por anulación, número de siniestro y confirmación de la denuncia. Decía siete.
+      'Ocho correos automáticos al asegurado, cada uno con su activación',
       'Campañas programadas por compañía, ramo, vencimiento o antigüedad del cliente',
       'Aperturas y clics de cada envío, y baja de un clic en los masivos',
       'Mensajes de WhatsApp con plantillas editables, desde cada ficha',
@@ -275,6 +289,7 @@ export const diferenciales: Diferencial[] = [
   {
     icono: 'ph:palette',
     eyebrow: 'Identidad de marca',
+    pagina: 'portal-del-asegurado',
     titulo: 'Tu marca en todo lo que ve el asegurado.',
     texto:
       'Correos, portales, formulario de denuncia y cotizaciones en PDF llevan tu logo y tu color; los correos y el portal, también tu matrícula.',
@@ -316,4 +331,35 @@ export const pasos: Paso[] = [
     texto: 'Completa asegurado, coberturas, vigencia, suma asegurada y datos del riesgo.',
   },
   { titulo: 'Revisás y confirmás', texto: 'El sistema señala los datos a revisar antes de crear la póliza.' },
+]
+
+/**
+ * Las preguntas generales por tema, para /preguntas-frecuentes/ (27/12/2026). Las de la portada son las primeras de
+ * cada tema; las de cada función están en su página (src/data/funciones.ts).
+ */
+export type GrupoDePreguntas = { id: string; titulo: string; preguntas: Pregunta[] }
+export const gruposDePreguntas: GrupoDePreguntas[] = [
+  { id: 'generales', titulo: 'El sistema.', preguntas },
+  {
+    id: 'funcionamiento',
+    titulo: 'Funcionamiento.',
+    preguntas: [
+      {
+        p: '¿Hace falta una conexión con cada compañía?',
+        r: 'No. Las pólizas entran desde el PDF que emite la compañía, desde planillas Excel o CSV, o en forma manual, así que el sistema funciona con todas las compañías con las que trabajás.',
+      },
+      {
+        p: '¿Cómo se actualiza el sistema?',
+        r: 'Las actualizaciones se instalan solas. Antes se hace una copia de seguridad y, si algo falla, el sistema vuelve a la versión anterior.',
+      },
+      {
+        p: '¿Puedo descargar las copias de seguridad?',
+        r: 'Sí. Las copias diarias se descargan desde el sistema y se conservan 30 días, además de la que se guarda en tu Google Drive.',
+      },
+      {
+        p: '¿Hay ayuda dentro del sistema?',
+        r: 'Sí. El centro de ayuda tiene artículos sobre cada módulo, con buscador.',
+      },
+    ],
+  },
 ]

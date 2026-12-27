@@ -1,5 +1,6 @@
 ---
 import { areas } from '../data/contenido'
+import { paginaPorSlug } from '../data/funciones'
 import { Icon } from 'astro-icon/components'
 
 /**
@@ -66,6 +67,12 @@ import { Icon } from 'astro-icon/components'
                 </li>
               ))}
             </ul>
+            {/* Su página, si tiene (27/12/2026). En gris, como las viñetas: el naranja sigue racionado. */}
+            {area.pagina && paginaPorSlug(area.pagina) && (
+              <a href={`/${area.pagina}/`} class="mt-5 text-sm font-medium text-slate-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60">
+                {paginaPorSlug(area.pagina)!.nombre} →
+              </a>
+            )}
           </div>
         ))
       }

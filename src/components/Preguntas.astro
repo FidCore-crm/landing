@@ -1,17 +1,29 @@
 ---
-import { preguntas } from '../data/contenido'
+import { preguntas as generales, type Pregunta } from '../data/contenido'
 import { Icon } from 'astro-icon/components'
 
 /**
  * Acordeón nativo con details/summary: accesible por teclado y funciona sin JS.
  * Son las objeciones reales que pone un PAS antes de pagar, no relleno.
+ *
+ * Las páginas de cada función pasan las suyas (27/12/2026); sin `lista`, las generales de la portada.
  */
+export interface Props {
+  lista?: Pregunta[]
+  titulo?: string
+  /** Enlace al pie de la lista («Todas las preguntas»), si corresponde. */
+  mas?: { href: string; texto: string }
+  /** Varias listas en una página (las preguntas frecuentes por tema): cada una con su id. */
+  id?: string
+}
+const { lista = generales, titulo = 'Preguntas frecuentes.', mas, id = 'preguntas' } = Astro.props
+const preguntas = lista
 
 ---
 
-<section id="preguntas" class="seccion">
+<section id={id} class="seccion">
   <div class="contenedor">
-    <h2 class="titulo-seccion max-w-2xl revelar">Preguntas frecuentes.</h2>
+    <h2 class="titulo-seccion max-w-2xl revelar">{titulo}</h2>
 
     <div class="mt-10 grid gap-x-12 gap-y-2 lg:grid-cols-2">
       {
@@ -37,5 +49,14 @@ import { Icon } from 'astro-icon/components'
         ))
       }
     </div>
+    {
+      mas && (
+        <p class="mt-8">
+          <a href={mas.href} class="text-base font-medium text-naranja-400 transition-colors hover:text-naranja-300">
+            {mas.texto} →
+          </a>
+        </p>
+      )
+    }
   </div>
 </section>

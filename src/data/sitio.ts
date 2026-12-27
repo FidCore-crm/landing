@@ -25,9 +25,19 @@ export type PaginaIndexable = {
 export const TITULO_PORTADA = 'FidCore | CRM y sistema de gestión para productores de seguros'
 export const DESCRIPCION_PORTADA = `Sistema de gestión para productores asesores de seguros. Clientes, pólizas, siniestros y renovaciones en un solo lugar, con portales para tus asegurados. La IA lee el PDF de la póliza y compara cada renovación con la vigente.${MOSTRAR_SUSCRIPCION ? ` Desde $${PRECIO_ARS.toLocaleString('es-AR')} por mes.` : ''}`
 
+export const TITULO_PREGUNTAS = 'Preguntas frecuentes sobre FidCore, el CRM para productores de seguros'
+export const DESCRIPCION_PREGUNTAS =
+  'Qué es FidCore, dónde se guardan los datos, cómo se incorpora la cartera, la inteligencia artificial, los usuarios, la puesta en marcha y el uso en el teléfono.'
+
 export const paginasIndexables: PaginaIndexable[] = [
   { ruta: '/', titulo: TITULO_PORTADA, descripcion: DESCRIPCION_PORTADA, nombre: 'Inicio' },
   ...paginasDeFunciones.map((f) => ({ ruta: `/${f.slug}/`, titulo: f.titulo, descripcion: f.descripcion, nombre: f.nombre })),
+  {
+    ruta: '/preguntas-frecuentes/',
+    titulo: TITULO_PREGUNTAS,
+    descripcion: DESCRIPCION_PREGUNTAS,
+    nombre: 'Preguntas frecuentes',
+  },
 ]
 
 export const url = (ruta: string) => new URL(ruta, SITIO).href

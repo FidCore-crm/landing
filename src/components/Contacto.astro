@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components'
+import { CTA, EMAIL_CONTACTO, MAILTO_CONSULTA, MOSTRAR_SUSCRIPCION, WHATSAPP_LINK } from '../config'
+
+/**
+ * El cierre de las páginas de cada función (27/12/2026): cómo consultar. El WhatsApp lleva `data-whatsapp-link` y el
+ * bloque `data-whatsapp`, así el script del Base lo actualiza con el número del panel o lo saca si no hay.
+ */
+---
+
+<section>
+  <div class="contenedor">
+    <div class="filete"></div>
+  </div>
+  <div class="contenedor py-16 lg:py-24">
+    <div class="panel p-8 sm:p-12">
+      <h2 class="titulo-seccion">Consultas sobre FidCore.</h2>
+      <p class="mt-4 max-w-lectura text-lg text-slate-400">
+        Para consultas sobre el sistema, escribinos por WhatsApp o por correo.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {MOSTRAR_SUSCRIPCION && <a href={CTA.href} class="btn-primario">{CTA.texto}</a>}
+        {
+          WHATSAPP_LINK && (
+            <span data-whatsapp class="contents">
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener" data-whatsapp-link class={MOSTRAR_SUSCRIPCION ? 'btn-secundario' : 'btn-primario'}>
+                <Icon name="ph:whatsapp-logo" class="h-5 w-5" />
+                Escribinos por WhatsApp
+              </a>
+            </span>
+          )
+        }
+        <a href={MAILTO_CONSULTA} class="btn-secundario">
+          <Icon name="ph:envelope-simple" class="h-5 w-5" />
+          {EMAIL_CONTACTO}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

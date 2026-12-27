@@ -1,5 +1,6 @@
 ---
 import { CTA, EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, WHATSAPP_LINK, WHATSAPP_TEXTO } from '../config'
+import { paginasDeFunciones } from '../data/funciones'
 
 const anio = new Date().getFullYear()
 
@@ -13,9 +14,16 @@ const secciones = [
       { href: '/#preguntas', texto: 'Preguntas' },
     ],
   },
+  // Todas las páginas de funciones desde todas las páginas: así Google las recorre (27/12/2026).
+  ...(paginasDeFunciones.length > 0
+    ? [{ titulo: 'Funciones', enlaces: paginasDeFunciones.map((f) => ({ href: `/${f.slug}/`, texto: f.nombre })) }]
+    : []),
   {
     titulo: 'FidCore',
-    enlaces: [{ href: '/privacidad/', texto: 'Política de privacidad' }],
+    enlaces: [
+      { href: '/preguntas-frecuentes/', texto: 'Preguntas frecuentes' },
+      { href: '/privacidad/', texto: 'Política de privacidad' },
+    ],
   },
   {
     titulo: 'Contacto',
@@ -31,7 +39,7 @@ const secciones = [
 
 <footer class="border-t border-white/[0.08] bg-navy-900">
   <div class="contenedor py-14">
-    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div class={`grid gap-10 sm:grid-cols-2 ${secciones.length > 3 ? 'lg:grid-cols-[1.3fr_1fr_1.2fr_1fr_1.1fr]' : 'md:grid-cols-[1.4fr_1fr_1fr_1fr]'}`}>
       <div>
         <img src="/branding/fidcore-logo.svg" alt="FidCore" width="113" height="30" class="h-[30px] w-auto" />
         <p class="mt-4 max-w-xs text-sm text-slate-400">
@@ -42,7 +50,7 @@ const secciones = [
       {
         secciones.map((seccion) => (
           <nav aria-label={seccion.titulo}>
-            <p class="font-mono text-2xs uppercase tracking-[0.14em] text-slate-500">
+            <p class="font-mono text-2xs uppercase tracking-[0.14em] text-slate-400">
               {seccion.titulo}
             </p>
             <ul class="mt-4 grid gap-2.5">
@@ -50,7 +58,7 @@ const secciones = [
                 <li data-whatsapp={'whatsapp' in e ? '' : undefined}>
                   {'whatsapp' in e ? (
                     <a href={e.href} target="_blank" rel="noopener" data-whatsapp-link class="text-sm text-slate-400 transition-colors hover:text-white">
-                      WhatsApp <span data-whatsapp-texto class="font-mono">{WHATSAPP_TEXTO}</span>
+                      WhatsApp <span data-whatsapp-texto class="whitespace-nowrap font-mono">{WHATSAPP_TEXTO}</span>
                     </a>
                   ) : (
                     <a href={e.href} class="text-sm text-slate-400 transition-colors hover:text-white">
@@ -66,7 +74,7 @@ const secciones = [
     </div>
 
     <div class="mt-12 border-t border-white/[0.06] pt-6">
-      <p class="text-2xs text-slate-500">© {anio} FidCore. Todos los derechos reservados.</p>
+      <p class="text-2xs text-slate-400">© {anio} FidCore. Todos los derechos reservados.</p>
     </div>
   </div>
 </footer>

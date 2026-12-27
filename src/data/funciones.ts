@@ -53,7 +53,7 @@ const crm: PaginaFuncion = {
         'Un CRM genérico registra contactos y ventas. Un productor necesita además la póliza con su ciclo completo —emisión, endosos, renovación y baja—, los siniestros con su trámite y el trabajo con varias compañías a la vez. FidCore está pensado para eso, con el vocabulario y los procesos del oficio.',
       ],
       items: [
-        'Cartera de clientes, personas físicas y jurídicas',
+        'Cartera de clientes, personas físicas y jurídicas, importada desde Excel o CSV',
         'Pólizas con endosos, renovaciones vinculadas, anulaciones y cancelaciones',
         'Siniestros con número de caso propio y bitácora',
         'Vencimientos a 7, 15 y 30 días',
@@ -108,7 +108,6 @@ const crm: PaginaFuncion = {
         'Copias de seguridad descargables',
         'Todo el sistema en el teléfono, con las mismas funciones',
         'Centro de ayuda dentro del sistema',
-        'Importación de la cartera desde Excel o CSV',
       ],
     },
   ],
@@ -248,7 +247,7 @@ const portal: PaginaFuncion = {
         'Póliza, tarjeta de circulación, certificado Mercosur, cláusulas y endosos',
         'Los cupones de pago que subís',
         'Asistencia 24 horas: el teléfono de cada compañía, con llamada directa',
-        'En autos y motos, los datos del seguro para presentar en un siniestro',
+        'En autos y motos, los datos del seguro para compartir en el lugar de un siniestro',
       ],
     },
     {

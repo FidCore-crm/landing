@@ -11,7 +11,9 @@ const enlaces = [
 ]
 ---
 
-<header class="sticky top-0 z-40 border-b border-white/[0.07] bg-navy-900/85 backdrop-blur-md">
+<!-- En el teléfono, sin desenfoque y con el fondo más sólido: desenfocar el fondo animado en cada cuadro trababa la
+     página (27/12/2026, Lighthouse). -->
+<header class="sticky top-0 z-40 border-b border-white/[0.07] bg-navy-900/95 md:bg-navy-900/85 md:backdrop-blur-md">
   <div class="contenedor">
     <nav class="flex h-[68px] items-center justify-between gap-6" aria-label="Principal">
       <a href="/" class="flex shrink-0 items-center" aria-label="FidCore CRM, inicio">

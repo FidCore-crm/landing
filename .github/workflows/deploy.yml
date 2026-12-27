@@ -33,6 +33,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Si algo de lo que necesitan Google y las IA está roto (noindex, mapa, enlaces, datos estructurados), no se
+      # publica y GitHub avisa por correo. Ver scripts/verificar-seo.mjs.
+      - name: Control de búsqueda
+        run: node scripts/verificar-seo.mjs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -48,3 +53,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Ya publicada: revisarla como la ve Google y avisarle a Bing (IndexNow). La publicación tarda un minuto en llegar a
+  # todos los servidores de GitHub: la revisión reintenta hasta 6 veces, cada 30 segundos.
+  en-vivo:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Revisar la página publicada
+        run: node scripts/verificar-en-vivo.mjs 6
+
+      - name: Avisar a Bing (IndexNow)
+        run: node scripts/indexnow.mjs

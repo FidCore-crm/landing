@@ -1,4 +1,5 @@
 ---
+import { pantallas } from '../data/contenido'
 import { Icon } from 'astro-icon/components'
 
 /**
@@ -43,27 +44,6 @@ import { Icon } from 'astro-icon/components'
  * no giran — se cambian con un fundido.
  */
 
-const pantallas = [
-  { archivo: '01-dashboard', titulo: 'Panel principal', texto: 'Vencimientos del día, tareas pendientes y siniestros sin movimiento, en una sola pantalla.' },
-  { archivo: '02-analisis', titulo: 'Análisis de cartera', texto: 'Composición por compañía, ramo, cobertura y medio de pago, con su evolución.' },
-  { archivo: '03-polizas', titulo: 'Pólizas', texto: 'La cartera completa, con el bien asegurado y los días hasta el vencimiento.' },
-  { archivo: '04-poliza', titulo: 'Ficha de la póliza', texto: 'Asegurado, coberturas, endosos y documentación, con todas las acciones disponibles.' },
-  { archivo: '05-renovar-pdf', titulo: 'Comparador de renovaciones', texto: 'La renovación de la compañía, comparada con la póliza vigente: el valor anterior y el nuevo, y lo que ya estaba endosado.' },
-  { archivo: '06-importador', titulo: 'Importación de cartera', texto: 'Las planillas en Excel o CSV se incorporan en forma masiva; el sistema señala los datos a revisar antes de confirmar.' },
-  { archivo: '07-renovaciones', titulo: 'Renovaciones', texto: 'Los vencimientos ordenados por urgencia; cada renovación queda vinculada a la póliza anterior.' },
-  { archivo: '08-cliente', titulo: 'Ficha del cliente', texto: 'Pólizas, siniestros, tareas y acceso al portal de cada asegurado.' },
-  { archivo: '09-siniestro', titulo: 'Siniestro', texto: 'Bitácora de seguimiento, con la información para el asegurado separada de la interna.' },
-  { archivo: '10-tablero', titulo: 'Tablero comercial', texto: 'Leads y oportunidades organizados por etapa.' },
-  { archivo: '11-lead', titulo: 'Ficha del lead', texto: 'El historial de contacto y las cotizaciones de cada prospecto.' },
-  { archivo: '12-cotizacion', titulo: 'Cotización', texto: 'Compañías comparadas lado a lado, con envío en PDF o por WhatsApp.' },
-  { archivo: '13-tareas', titulo: 'Tareas', texto: 'Prioridad, vencimiento y tareas recurrentes.' },
-  { archivo: '14-calendario', titulo: 'Calendario', texto: 'Vencimientos, cupones de pago y tareas en una vista mensual.' },
-  { archivo: '15-facturacion', titulo: 'Facturación', texto: 'El registro de lo facturado a cada compañía, mes a mes y contra el año anterior.' },
-  { archivo: '16-correos', titulo: 'Avisos automáticos', texto: 'Los correos que envía el sistema, cada uno con su activación.' },
-  { archivo: '17-configuracion', titulo: 'Configuración', texto: 'Marca, catálogos, usuarios y backups.' },
-  { archivo: '18-portal', titulo: 'Portal del Asegurado', texto: 'El asegurado consulta sus pólizas y su documentación con un enlace, sin contraseña.' },
-  { archivo: '19-denuncia', titulo: 'Denuncia de siniestro', texto: 'El asegurado denuncia desde el portal con sus datos precargados, y el caso ingresa al sistema.' },
-]
 ---
 
 <section id="producto" class="seccion seccion-carrusel">
@@ -109,10 +89,12 @@ const pantallas = [
                 </div>
                 <img
                   src={`/producto/${p.archivo}.webp`}
+                  srcset={`/producto/${p.archivo}-800.webp 800w, /producto/${p.archivo}-1400.webp 1400w, /producto/${p.archivo}.webp 2200w`}
+                  sizes="(max-width: 640px) 88vw, min(78vw, 56rem)"
                   alt={`${p.titulo}: ${p.texto}`}
                   width="2200"
                   height="1375"
-                  loading={i < 3 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   decoding="async"
                   draggable="false"
                   class="block w-full"

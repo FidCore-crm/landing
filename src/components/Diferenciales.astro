@@ -1,4 +1,5 @@
 ---
+import { diferenciales } from '../data/contenido'
 import { Icon } from 'astro-icon/components'
 
 /**
@@ -17,86 +18,6 @@ import { Icon } from 'astro-icon/components'
  * Las muestras usan datos de ejemplo.
  */
 
-const diferenciales = [
-  {
-    icono: 'ph:git-diff',
-    eyebrow: 'Comparador de renovaciones',
-    titulo: 'Cada renovación, comparada con la póliza vigente.',
-    texto:
-      'Subís el PDF de la renovación que envía la compañía y el sistema lo compara con la póliza vigente. Antes de aprobarla ves el valor anterior y el nuevo de cada cambio.',
-    items: [
-      'Cobertura, sumas aseguradas, franquicia y responsabilidad civil',
-      'Adicionales, sublímites, exclusiones y cláusulas',
-      'Separa lo que endosaste en la vigencia de lo que cambió la compañía',
-      'El análisis queda guardado en la ficha de la nueva póliza',
-    ],
-  },
-  {
-    icono: 'ph:sparkle',
-    eyebrow: 'Inteligencia artificial',
-    titulo: 'Trabaja sobre tus documentos, no en un chat.',
-    texto:
-      'Lee el PDF de la compañía, completa la ficha y señala los datos a revisar. Nada se guarda sin tu aprobación, y todo se puede cargar en forma manual.',
-    items: [
-      'Pólizas, renovaciones y endosos desde el PDF',
-      'Importación de planillas con cualquier formato de columnas',
-      'Lectura de las planillas de comisiones para liquidar a tus comerciales',
-      'Funciona con tu propia clave, con el uso y su costo a la vista',
-    ],
-  },
-  {
-    icono: 'ph:devices',
-    eyebrow: 'Portales',
-    titulo: 'Tres portales, con tu marca y sin contraseña.',
-    texto:
-      'Asegurados, comerciales y empresas consultan lo suyo con un link personal. Lo que no les corresponde ver no sale del servidor.',
-    items: [
-      'Portal del Asegurado: pólizas, documentación, cupones, siniestros y denuncia precargada',
-      'Se instala en el teléfono y avisa cada novedad de la póliza o del siniestro',
-      'Portal del comercial: sus pólizas, sus comisiones y sus liquidaciones',
-      'Portal de empresas: las pólizas de la empresa, con descarga en Excel y de la documentación',
-    ],
-  },
-  {
-    icono: 'ph:lightning',
-    eyebrow: 'Automatización',
-    titulo: 'Lo que se repite, lo hace el sistema.',
-    texto:
-      'Los cambios de estado, los cupones de pago, las alertas y las copias de seguridad corren solos, sin que nadie tenga que acordarse.',
-    items: [
-      'Las pólizas programadas, renovadas y vencidas cambian de estado en su fecha',
-      'Cupones de pago en efectivo: calendario, tarea y aviso al asegurado',
-      'Alertas de pólizas sin renovar, siniestros sin movimiento y cotizaciones sin respuesta',
-      'Copia diaria en tu Google Drive y actualizaciones que vuelven atrás solas si algo falla',
-    ],
-  },
-  {
-    icono: 'ph:paper-plane-tilt',
-    eyebrow: 'Comunicaciones',
-    titulo: 'Un sistema de comunicaciones completo.',
-    texto:
-      'Los correos salen desde tu casilla, con tu marca y la documentación adjunta, y esperan 15 minutos antes de salir para que puedas frenarlos.',
-    items: [
-      'Siete correos automáticos al asegurado, cada uno con su activación',
-      'Campañas programadas por compañía, ramo, vencimiento o antigüedad del cliente',
-      'Aperturas y clics de cada envío, y baja de un clic en los masivos',
-      'Mensajes de WhatsApp con plantillas editables, desde cada ficha',
-    ],
-  },
-  {
-    icono: 'ph:palette',
-    eyebrow: 'Identidad de marca',
-    titulo: 'Tu marca en todo lo que ve el asegurado.',
-    texto:
-      'Correos, portales, formulario de denuncia y cotizaciones en PDF llevan tu logo y tu color; los correos y el portal, también tu matrícula.',
-    items: [
-      'Paleta de 48 colores o el color propio de tu marca',
-      'Logo, avatar y cuatro estilos de encabezado para los correos',
-      'Cotizaciones en PDF con tres modelos',
-      'Plantillas de correo y de WhatsApp editables',
-    ],
-  },
-]
 ---
 
 <section id="diferenciales" class="seccion">

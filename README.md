@@ -31,33 +31,51 @@ El archivo `public/CNAME` mantiene el dominio custom en cada deploy.
 
 ```
 src/
-├── layouts/Base.astro       # HTML base + SEO + fuentes
-├── components/
-│   ├── Nav.astro            # navbar sticky con CTA
-│   ├── Hero.astro           # hero + mockup del CRM
-│   ├── Features.astro       # grid de funcionalidades
-│   ├── Precio.astro         # card de precio único
-│   ├── FormContacto.astro   # form → panel + redirect MP
-│   └── Footer.astro
-└── pages/index.astro        # arma la landing con todo lo anterior
+├── config.ts                # precio y WhatsApp de respaldo (los reales salen del panel), MOSTRAR_SUSCRIPCION
+├── data/
+│   ├── contenido.ts         # los textos de las secciones: los usan la página, los datos estructurados y /llms.txt
+│   ├── sitio.ts             # páginas indexables, título de la portada y datos estructurados (JSON-LD)
+│   └── funciones.ts         # las páginas de cada función (/<slug>/)
+├── layouts/Base.astro       # HTML base, metadatos, JSON-LD, WhatsApp flotante, precio y contacto desde el panel
+├── components/              # una sección por archivo (Hero, Diferenciales, Producto, Funciones, Preguntas…)
+└── pages/
+    ├── index.astro          # la portada
+    ├── 404.astro            # la página de error (noindex)
+    ├── robots.txt.ts        # todos los robots, incluidos los de las IA; apunta al mapa
+    ├── sitemap.xml.ts       # sale de `paginasIndexables`
+    └── llms.txt.ts          # resumen para las IA, armado con los textos de la página
+scripts/
+├── verificar-seo.mjs        # control de cada publicación (frena el deploy si algo está roto)
+├── verificar-en-vivo.mjs    # revisa el sitio publicado (después de cada deploy y cada lunes)
+├── indexnow.mjs             # avisa a Bing las páginas después de cada deploy
+└── capturas-livianas.mjs    # versiones de 800 y 1400 px de las capturas (correrlo al cambiar una)
 ```
+
+## Buscadores e IA (27/12/2026)
+
+- **Página nueva que tiene que aparecer en Google:** va en `paginasIndexables` (`src/data/sitio.ts`); de ahí salen el mapa
+  del sitio, el resumen para las IA y la lista que revisa el control. Una página que no (gracias, privacidad) lleva
+  `noindex` en el Base y no va en la lista.
+- **Antes de publicar:** `npm run build && node scripts/verificar-seo.mjs`. El deploy lo corre solo y no publica si falla:
+  noindex donde no va, mapa, canónicas, enlaces internos y anclas, imágenes sin `alt`, datos estructurados (que las
+  preguntas frecuentes estén también a la vista), `llms.txt`, 404 e íconos.
+- **Después de publicar:** el trabajo `en-vivo` revisa el sitio como lo ve Google (redirecciones de http y www, 404,
+  certificado) y avisa a Bing por IndexNow (clave pública en `public/<clave>.txt`). `vigilar.yml` repite la revisión cada
+  lunes; GitHub manda un correo si falla. En un repositorio público GitHub apaga los trabajos programados después de 60
+  días sin cambios: si llega ese aviso, reactivarlo en Actions.
+- **Velocidad en el teléfono** (Lighthouse 66 → 93): las capturas cargan al acercarse y en el tamaño de la pantalla
+  (`srcset`), los estilos van dentro de la página, los pedidos al panel y las animaciones del fondo arrancan después de
+  la carga, y en el teléfono las partículas van a resolución normal y 30 cuadros por segundo. No volver a poner
+  `loading="eager"` en el carrusel ni `revelar` en el encabezado: el primer texto esperaba al JavaScript.
+- **Datos estructurados:** Organization, WebSite, WebApplication, WebPage (y migas), FAQPage. Sin calificaciones ni reseñas:
+  no se inventan. Validados con validator.schema.org (0 errores).
 
 ## Form → Panel
 
-El form de `FormContacto.astro` hace `POST` a `https://panel.fidcore.com.ar/api/publico/solicitud`:
+El form de `FormContacto.astro` (sólo con `MOSTRAR_SUSCRIPCION`) hace `POST` a
+`https://panel.fidcore.com.ar/api/publico/solicitud`. CORS habilitado en el panel para `https://fidcore.com.ar`.
 
-- Panel valida el payload + guarda el lead.
-- Panel genera un preapproval Mercado Pago con `external_reference={lead_id}` y monto `$69.800/mes`.
-- Panel devuelve `{ ok: true, data: { lead_id, mp_link } }`.
-- La landing redirige a `mp_link` para que el cliente pague la primera cuota.
+## Precio y WhatsApp
 
-CORS habilitado en el panel para el origen `https://fidcore.com.ar`.
-
-## Actualizar precio
-
-El precio `$69.800/mes` está hardcodeado en 3 lugares:
-- `src/components/Hero.astro` (botón principal)
-- `src/components/Precio.astro` (card de precio)
-- `src/components/FormContacto.astro` (label del botón submit)
-
-Buscá y reemplazá los 3. El precio real que MP cobra vive en la config del panel (`configuracion.precio_actual_ars` o similar).
+Salen del panel (`/api/publico/precio` y `/api/publico/contacto`) cuando la página termina de cargar; los de
+`src/config.ts` son el respaldo si el panel no contesta.

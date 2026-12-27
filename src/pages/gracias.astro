@@ -73,6 +73,7 @@ const queSigue: { texto: string; equipo?: string }[] = [
         Si tenés alguna consulta antes de contratar,
         <a
           href={CONTACTO_FALLBACK.href}
+          data-whatsapp-link={CONTACTO_FALLBACK.href.startsWith('https://wa.me/') ? '' : undefined}
           class="text-naranja-400 underline underline-offset-4 hover:text-naranja-300"
           >{CONTACTO_FALLBACK.label.toLowerCase()}</a
         >.

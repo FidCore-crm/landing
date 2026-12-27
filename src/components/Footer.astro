@@ -1,5 +1,5 @@
 ---
-import { CTA, EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, WHATSAPP_LINK } from '../config'
+import { CTA, EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, WHATSAPP_LINK, WHATSAPP_TEXTO } from '../config'
 
 const anio = new Date().getFullYear()
 
@@ -21,7 +21,8 @@ const secciones = [
     titulo: 'Contacto',
     enlaces: [
       { href: `mailto:${EMAIL_CONTACTO}`, texto: EMAIL_CONTACTO },
-      ...(WHATSAPP_LINK ? [{ href: WHATSAPP_LINK, texto: 'WhatsApp' }] : []),
+      // El número a la vista (27/12/2026); el script de la página lo actualiza con el del panel.
+      ...(WHATSAPP_LINK ? [{ href: WHATSAPP_LINK, texto: `WhatsApp ${WHATSAPP_TEXTO}`, whatsapp: true }] : []),
       ...(MOSTRAR_SUSCRIPCION ? [{ href: CTA.href, texto: CTA.texto }] : []),
     ],
   },
@@ -46,10 +47,16 @@ const secciones = [
             </p>
             <ul class="mt-4 grid gap-2.5">
               {seccion.enlaces.map((e) => (
-                <li>
-                  <a href={e.href} class="text-sm text-slate-400 transition-colors hover:text-white">
-                    {e.texto}
-                  </a>
+                <li data-whatsapp={'whatsapp' in e ? '' : undefined}>
+                  {'whatsapp' in e ? (
+                    <a href={e.href} target="_blank" rel="noopener" data-whatsapp-link class="text-sm text-slate-400 transition-colors hover:text-white">
+                      WhatsApp <span data-whatsapp-texto class="font-mono">{WHATSAPP_TEXTO}</span>
+                    </a>
+                  ) : (
+                    <a href={e.href} class="text-sm text-slate-400 transition-colors hover:text-white">
+                      {e.texto}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

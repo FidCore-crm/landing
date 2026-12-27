@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
-import { PRECIO_TEXTO, PANEL_URL, MOSTRAR_SUSCRIPCION } from '../config'
+import { PRECIO_TEXTO, PANEL_URL, MOSTRAR_SUSCRIPCION, WHATSAPP_MENSAJE } from '../config'
+import WhatsappFlotante from '../components/WhatsappFlotante.astro'
 
 export interface Props {
   title?: string
@@ -78,6 +79,7 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
       Saltar al contenido
     </a>
     <slot />
+    <WhatsappFlotante />
 
     <script>
       // Revelado al entrar en viewport. Justificación: jerarquía, el contenido
@@ -106,6 +108,33 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
       } else {
         objetivos.forEach((o) => o.classList.add('visible'))
       }
+    </script>
+
+    <script define:vars={{ PANEL_URL, WHATSAPP_MENSAJE }}>
+      /**
+       * El WhatsApp de FidCore sale del panel (Configuración → «Datos de contacto», 27/12/2026), como el precio: la
+       * página trae compilado el número que había al publicar y lo cambia por el del panel al abrirse. Así, cambiado el
+       * número en el panel, la página lo muestra sin volver a publicarla. Si el panel contesta que no hay número, se
+       * sacan el botón flotante y la línea del pie; si no contesta, queda el compilado.
+       */
+      fetch(`${PANEL_URL}/api/publico/contacto`, { headers: { Accept: 'application/json' } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (!j?.ok || !j.data) return
+          const wa = j.data.whatsapp_wa
+          if (!wa) {
+            document.querySelectorAll('[data-whatsapp]').forEach((el) => el.remove())
+            return
+          }
+          const href = `https://wa.me/${wa}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`
+          document.querySelectorAll('[data-whatsapp-link]').forEach((a) => a.setAttribute('href', href))
+          if (j.data.whatsapp_texto) {
+            document.querySelectorAll('[data-whatsapp-texto]').forEach((el) => { el.textContent = j.data.whatsapp_texto })
+          }
+        })
+        .catch(() => {
+          // Panel caído o un panel anterior a la 0.59.5: queda el número compilado, que es el mismo.
+        })
     </script>
 
     <!-- Sin la suscripción a la vista no hay precio que actualizar: la página no le consulta nada al panel. -->

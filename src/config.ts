@@ -27,10 +27,17 @@ export const PRECIO_TEXTO = `$${PRECIO_ARS.toLocaleString('es-AR')}`
 export const PANEL_URL = import.meta.env.PUBLIC_PANEL_URL || 'https://panel.fidcore.com.ar'
 
 /**
- * WhatsApp de contacto, solo dígitos con código de país (ej: '5491155555555').
+ * WhatsApp de FidCore, sólo dígitos con el código de país y el 9 del celular (como lo pide `wa.me`).
+ *
+ * EL QUE MANDA ES EL DEL PANEL (Configuración → «Datos de contacto», donde el dueño lo cargó el 27/12/2026): la
+ * página lo pide al abrirse a `GET /api/publico/contacto` (panel 0.59.5) y actualiza el botón flotante y el pie, como
+ * hace con el precio. Éste es el respaldo para cuando el panel no conteste: el número que había al publicar.
  * Vacío = la landing cae a email en todos los fallbacks, sin links rotos.
  */
-export const WHATSAPP_NUMERO = ''
+export const WHATSAPP_NUMERO = '5491178140861'
+
+/** El mismo número, para mostrar (el panel manda el suyo ya escrito así). */
+export const WHATSAPP_TEXTO = '+54 9 11 7814-0861'
 
 export const EMAIL_CONTACTO = 'info@fidcore.com.ar'
 
@@ -51,13 +58,12 @@ export const CTA = MOSTRAR_SUSCRIPCION
   ? { href: '/#solicitar', texto: 'Empezar ahora' }
   : { href: MAILTO_CONSULTA, texto: 'Consultar' }
 
-const WHATSAPP_MENSAJE = encodeURIComponent(
-  'Hola, vi FidCore CRM y quiero más información.',
-)
+/** El mensaje con el que se abre la conversación. Lo usa también el script que actualiza el número desde el panel. */
+export const WHATSAPP_MENSAJE = 'Hola, vi FidCore CRM y quiero más información.'
 
 /** Link de WhatsApp, o null si todavía no hay número configurado. */
 export const WHATSAPP_LINK = WHATSAPP_NUMERO
-  ? `https://wa.me/${WHATSAPP_NUMERO}?text=${WHATSAPP_MENSAJE}`
+  ? `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`
   : null
 
 /** Canal de contacto disponible: WhatsApp si hay número, email si no. */

@@ -25,7 +25,12 @@ const ogImagen = new URL('/og.png', Astro.site ?? 'https://fidcore.com.ar')
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- El ícono de la pestaña es el isotipo, la F naranja, el mismo del panel (27/12/2026: era una «F» blanca en letra
+         del sistema sobre un cuadrado azul). El .ico, para los navegadores y buscadores que no usan el SVG; el de 180,
+         para el teléfono (iOS pinta de negro lo transparente: va sobre el azul de la página). -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0A1628" />
 

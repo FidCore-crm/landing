@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, PRECIO_TEXTO, WHATSAPP_NUMERO, WHATSAPP_TEXTO } from '../config'
+import { AVISO_CONSULTAS_CERRADAS, CONSULTAS_ABIERTAS, EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, PRECIO_TEXTO, WHATSAPP_NUMERO, WHATSAPP_TEXTO } from '../config'
 import { areas, diferenciales, gruposDePreguntas, preguntas } from '../data/contenido'
 import { paginasIndexables, url } from '../data/sitio'
 
@@ -38,11 +38,15 @@ export const GET: APIRoute = () => {
     '',
     ...paginasIndexables.map((p) => `- [${p.nombre}](${url(p.ruta)}): ${p.descripcion}`),
     '',
-    '## Contacto',
-    '',
-    `- Correo: ${EMAIL_CONTACTO}`,
-    ...(WHATSAPP_NUMERO ? [`- WhatsApp: ${WHATSAPP_TEXTO} (https://wa.me/${WHATSAPP_NUMERO})`] : []),
-    '',
+    ...(CONSULTAS_ABIERTAS
+      ? [
+          '## Contacto',
+          '',
+          `- Correo: ${EMAIL_CONTACTO}`,
+          ...(WHATSAPP_NUMERO ? [`- WhatsApp: ${WHATSAPP_TEXTO} (https://wa.me/${WHATSAPP_NUMERO})`] : []),
+          '',
+        ]
+      : ['## Disponibilidad', '', AVISO_CONSULTAS_CERRADAS, '']),
   ]
   return new Response(partes.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
 }

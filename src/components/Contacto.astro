@@ -1,13 +1,16 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { CTA, EMAIL_CONTACTO, MAILTO_CONSULTA, MOSTRAR_SUSCRIPCION, WHATSAPP_LINK } from '../config'
+import { CONSULTAS_ABIERTAS, CTA, EMAIL_CONTACTO, MAILTO_CONSULTA, MOSTRAR_SUSCRIPCION, WHATSAPP_LINK } from '../config'
 
 /**
  * El cierre de las páginas de cada función (27/12/2026): cómo consultar. El WhatsApp lleva `data-whatsapp-link` y el
  * bloque `data-whatsapp`, así el script del Base lo actualiza con el número del panel o lo saca si no hay.
+ * Con las consultas cerradas (28/12/2026) no se muestra: el aviso de arriba ya lo dice.
  */
 ---
 
+{
+  CONSULTAS_ABIERTAS && (
 <section>
   <div class="contenedor">
     <div class="filete"></div>
@@ -19,7 +22,7 @@ import { CTA, EMAIL_CONTACTO, MAILTO_CONSULTA, MOSTRAR_SUSCRIPCION, WHATSAPP_LIN
         Para consultas sobre el sistema, escribinos por WhatsApp o por correo.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        {MOSTRAR_SUSCRIPCION && <a href={CTA.href} class="btn-primario">{CTA.texto}</a>}
+        {MOSTRAR_SUSCRIPCION && CTA && <a href={CTA.href} class="btn-primario">{CTA.texto}</a>}
         {
           WHATSAPP_LINK && (
             <span data-whatsapp class="contents">
@@ -38,3 +41,5 @@ import { CTA, EMAIL_CONTACTO, MAILTO_CONSULTA, MOSTRAR_SUSCRIPCION, WHATSAPP_LIN
     </div>
   </div>
 </section>
+  )
+}

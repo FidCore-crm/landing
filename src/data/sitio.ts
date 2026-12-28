@@ -7,7 +7,7 @@
  * privacidad, la de error) llevan `noindex` en el Base y no van acá: `scripts/verificar-seo.mjs` frena la publicación
  * si una página indexable falta en el mapa o si una con noindex aparece en él.
  */
-import { EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, PRECIO_ARS, WHATSAPP_NUMERO, WHATSAPP_TEXTO } from '../config'
+import { CONSULTAS_ABIERTAS, EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, PRECIO_ARS, WHATSAPP_NUMERO, WHATSAPP_TEXTO } from '../config'
 import { areas, diferenciales, pantallas, type Pregunta } from './contenido'
 import { paginasDeFunciones } from './funciones'
 
@@ -57,19 +57,24 @@ export function organizacion() {
     name: 'FidCore',
     url: `${SITIO}/`,
     logo: { '@type': 'ImageObject', url: url('/branding/fidcore-isotipo-512.png'), width: 512, height: 512 },
-    email: EMAIL_CONTACTO,
-    ...(WHATSAPP_NUMERO ? { telephone: WHATSAPP_TEXTO.replace(/\s+/g, ' ') } : {}),
     areaServed: { '@type': 'Country', name: 'Argentina' },
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        contactType: 'sales',
-        email: EMAIL_CONTACTO,
-        ...(WHATSAPP_NUMERO ? { telephone: WHATSAPP_TEXTO, url: `https://wa.me/${WHATSAPP_NUMERO}` } : {}),
-        areaServed: 'AR',
-        availableLanguage: ['es'],
-      },
-    ],
+    // El contacto, sólo con las consultas abiertas (28/12/2026: cerradas mientras se pasa a una instalación para todos).
+    ...(CONSULTAS_ABIERTAS
+      ? {
+          email: EMAIL_CONTACTO,
+          ...(WHATSAPP_NUMERO ? { telephone: WHATSAPP_TEXTO.replace(/\s+/g, ' ') } : {}),
+          contactPoint: [
+            {
+              '@type': 'ContactPoint',
+              contactType: 'sales',
+              email: EMAIL_CONTACTO,
+              ...(WHATSAPP_NUMERO ? { telephone: WHATSAPP_TEXTO, url: `https://wa.me/${WHATSAPP_NUMERO}` } : {}),
+              areaServed: 'AR',
+              availableLanguage: ['es'],
+            },
+          ],
+        }
+      : {}),
   }
 }
 

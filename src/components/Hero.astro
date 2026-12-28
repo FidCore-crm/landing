@@ -103,11 +103,22 @@ const avisos = [
         <div
           class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
         >
-          <a href={CTA.href} class="btn-primario">
-            {CTA.texto}
-            <Icon name="ph:arrow-right-bold" class="h-4 w-4" />
-          </a>
-          <a href="#producto" class="btn-secundario">Ver el sistema</a>
+          {
+            CTA ? (
+              <>
+                <a href={CTA.href} class="btn-primario">
+                  {CTA.texto}
+                  <Icon name="ph:arrow-right-bold" class="h-4 w-4" />
+                </a>
+                <a href="#producto" class="btn-secundario">Ver el sistema</a>
+              </>
+            ) : (
+              <a href="#producto" class="btn-primario">
+                Ver el sistema
+                <Icon name="ph:arrow-right-bold" class="h-4 w-4" />
+              </a>
+            )
+          }
         </div>
       </div>
 

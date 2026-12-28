@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import { Icon } from 'astro-icon/components'
-import { CONTACTO_FALLBACK } from '../config'
+import { CONSULTAS_ABIERTAS, CONTACTO_FALLBACK } from '../config'
 
 /**
  * Después de enviar el formulario de solicitud (bloque 4, 12/2026). Hasta el
@@ -69,6 +69,7 @@ const queSigue: { texto: string; equipo?: string }[] = [
         }
       </ol>
 
+      {CONSULTAS_ABIERTAS && (
       <p class="mx-auto mt-8 max-w-xl text-center text-sm text-slate-400">
         Si tenés alguna consulta antes de contratar,
         <a
@@ -78,6 +79,7 @@ const queSigue: { texto: string; equipo?: string }[] = [
           >{CONTACTO_FALLBACK.label.toLowerCase()}</a
         >.
       </p>
+      )}
     </div>
   </main>
 </Base>

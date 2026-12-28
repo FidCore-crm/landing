@@ -33,9 +33,13 @@ const enlaces = [
       <div class="flex items-center gap-2">
         <!-- De contorno a propósito: el único naranja lleno de la primera
              pantalla es el CTA del hero. Dos botones naranjas compiten. -->
-        <a href={CTA.href} class="hidden btn-secundario !px-4 !py-2 !text-sm sm:inline-flex">
-          {CTA.texto}
-        </a>
+        {
+          CTA && (
+            <a href={CTA.href} class="hidden btn-secundario !px-4 !py-2 !text-sm sm:inline-flex">
+              {CTA.texto}
+            </a>
+          )
+        }
 
         <button
           type="button"
@@ -65,7 +69,7 @@ const enlaces = [
           </a>
         ))
       }
-      <a href={CTA.href} data-cerrar-menu class="btn-primario mt-2">{CTA.texto}</a>
+      {CTA && <a href={CTA.href} data-cerrar-menu class="btn-primario mt-2">{CTA.texto}</a>}
     </div>
   </div>
 </header>

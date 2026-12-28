@@ -1,5 +1,5 @@
 ---
-import { CTA, EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, WHATSAPP_LINK, WHATSAPP_TEXTO } from '../config'
+import { CONSULTAS_ABIERTAS, CTA, EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, WHATSAPP_LINK, WHATSAPP_TEXTO } from '../config'
 
 const anio = new Date().getFullYear()
 
@@ -17,15 +17,20 @@ const secciones = [
     titulo: 'FidCore',
     enlaces: [{ href: '/privacidad/', texto: 'Política de privacidad' }],
   },
-  {
-    titulo: 'Contacto',
-    enlaces: [
-      { href: `mailto:${EMAIL_CONTACTO}`, texto: EMAIL_CONTACTO },
-      // El número a la vista (27/12/2026); el script de la página lo actualiza con el del panel.
-      ...(WHATSAPP_LINK ? [{ href: WHATSAPP_LINK, texto: `WhatsApp ${WHATSAPP_TEXTO}`, whatsapp: true }] : []),
-      ...(MOSTRAR_SUSCRIPCION ? [{ href: CTA.href, texto: CTA.texto }] : []),
-    ],
-  },
+  // Sin la columna con las consultas cerradas (28/12/2026).
+  ...(CONSULTAS_ABIERTAS
+    ? [
+        {
+          titulo: 'Contacto',
+          enlaces: [
+            { href: `mailto:${EMAIL_CONTACTO}`, texto: EMAIL_CONTACTO },
+            // El número a la vista (27/12/2026); el script de la página lo actualiza con el del panel.
+            ...(WHATSAPP_LINK ? [{ href: WHATSAPP_LINK, texto: `WhatsApp ${WHATSAPP_TEXTO}`, whatsapp: true }] : []),
+            ...(MOSTRAR_SUSCRIPCION && CTA ? [{ href: CTA.href, texto: CTA.texto }] : []),
+          ],
+        },
+      ]
+    : []),
 ]
 ---
 

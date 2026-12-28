@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import { PRECIO_TEXTO, PANEL_URL, MOSTRAR_SUSCRIPCION, WHATSAPP_MENSAJE } from '../config'
+import { AVISO_CONSULTAS_CERRADAS, CONSULTAS_ABIERTAS, PRECIO_TEXTO, PANEL_URL, MOSTRAR_SUSCRIPCION, WHATSAPP_MENSAJE } from '../config'
 import WhatsappFlotante from '../components/WhatsappFlotante.astro'
 import { DESCRIPCION_PORTADA, TITULO_PORTADA, grafo, paginaWeb, type Miga } from '../data/sitio'
 
@@ -95,8 +95,16 @@ const jsonLd = noindex ? null : JSON.stringify(grafo([...paginaWeb(Astro.url.pat
     >
       Saltar al contenido
     </a>
+    {
+      /* Consultas cerradas (28/12/2026): el aviso arriba de todo, sin botón flotante ni el pedido del WhatsApp al panel. */
+      !CONSULTAS_ABIERTAS && (
+        <div role="status" class="border-b border-white/[0.07] bg-navy-950 px-4 py-2.5 text-center text-sm text-slate-200">
+          {AVISO_CONSULTAS_CERRADAS}
+        </div>
+      )
+    }
     <slot />
-    <WhatsappFlotante />
+    {CONSULTAS_ABIERTAS && <WhatsappFlotante />}
 
     <script>
       // Revelado al entrar en viewport. Justificación: jerarquía, el contenido
@@ -127,6 +135,8 @@ const jsonLd = noindex ? null : JSON.stringify(grafo([...paginaWeb(Astro.url.pat
       }
     </script>
 
+    {
+      CONSULTAS_ABIERTAS && (
     <script define:vars={{ PANEL_URL, WHATSAPP_MENSAJE }}>
       /**
        * El WhatsApp de FidCore sale del panel (Configuración → «Datos de contacto», 27/12/2026), como el precio: la
@@ -158,6 +168,8 @@ const jsonLd = noindex ? null : JSON.stringify(grafo([...paginaWeb(Astro.url.pat
       if (document.readyState === 'complete') pedirContacto()
       else window.addEventListener('load', pedirContacto, { once: true })
     </script>
+      )
+    }
 
     <!-- Sin la suscripción a la vista no hay precio que actualizar: la página no le consulta nada al panel. -->
     {MOSTRAR_SUSCRIPCION && (

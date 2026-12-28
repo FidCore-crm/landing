@@ -52,13 +52,27 @@ export const EMAIL_CONTACTO = 'info@fidcore.com.ar'
 // escondida hasta que Mercado Pago y ARCA estén listos (decisión del PAS)—. En la rama `bloque4-contratacion`, true.
 export const MOSTRAR_SUSCRIPCION = false
 
+/**
+ * Consultas abiertas: los botones «Consultar», el WhatsApp (flotante y en el pie), el contacto del pie y el de los
+ * datos para buscadores e IA. 28/12/2026, pedido del PAS: «suspender la página por el momento para que no me
+ * consulten» mientras FidCore pasa a una sola instalación para todos los clientes. En false la página sigue en línea
+ * —Google conserva lo indexado— con el aviso de arriba y sin ninguna forma de contacto; el correo de la Política de
+ * privacidad queda, porque la ley lo pide. **Para reabrir: true y publicar.**
+ */
+export const CONSULTAS_ABIERTAS = false
+
+/** El aviso de arriba de todo mientras las consultas están cerradas. */
+export const AVISO_CONSULTAS_CERRADAS = 'Por el momento no estamos incorporando nuevos clientes.'
+
 /** Correo de consulta, con el asunto puesto. */
 export const MAILTO_CONSULTA = `mailto:${EMAIL_CONTACTO}?subject=${encodeURIComponent('Consulta sobre FidCore')}`
 
-/** El botón principal: contratar si la suscripción está a la vista, consultar si no. */
-export const CTA = MOSTRAR_SUSCRIPCION
-  ? { href: '/#solicitar', texto: 'Empezar ahora' }
-  : { href: MAILTO_CONSULTA, texto: 'Consultar' }
+/** El botón principal: contratar si la suscripción está a la vista, consultar si no; ninguno con las consultas cerradas. */
+export const CTA: { href: string; texto: string } | null = !CONSULTAS_ABIERTAS
+  ? null
+  : MOSTRAR_SUSCRIPCION
+    ? { href: '/#solicitar', texto: 'Empezar ahora' }
+    : { href: MAILTO_CONSULTA, texto: 'Consultar' }
 
 /** El mensaje con el que se abre la conversación. Lo usa también el script que actualiza el número desde el panel. */
 export const WHATSAPP_MENSAJE = 'Hola, vi FidCore CRM y quiero más información.'

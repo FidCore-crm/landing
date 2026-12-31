@@ -28,7 +28,7 @@ export const preguntas: Pregunta[] = [
   },
   {
     p: '¿Dónde se guarda la información?',
-    r: 'En un servidor propio para cada productor, no compartido con otros. Todos los días se hace una copia de seguridad completa, que además se guarda en una cuenta de Google Drive que es tuya: el sistema sólo accede a los archivos que crea él. Si das de baja el servicio, la instalación se elimina y la copia de seguridad queda en tu cuenta de Google Drive.',
+    r: 'En los servidores de FidCore, en una oficina propia para cada productor: tus datos quedan separados de los de los demás y sólo los ven tus usuarios. Todos los días se hace una copia de seguridad completa, que se guarda en una cuenta de Google Drive que es tuya: el sistema sólo accede a los archivos que crea él. Si das de baja el servicio, tu oficina se elimina y la copia de seguridad queda en tu cuenta de Google Drive.',
     equipo: 'Con equipo propio, la información queda en el equipo de tu oficina, con la misma copia diaria en tu Google Drive.',
   },
   {

@@ -102,7 +102,7 @@ const crm: PaginaFuncion = {
     {
       titulo: 'Respaldado y siempre actualizado.',
       parrafos: [
-        'Cada productor tiene su propio servidor, no compartido con otros. Todos los días se hace una copia de seguridad completa que además se guarda en tu Google Drive, y las actualizaciones se instalan solas y vuelven a la versión anterior si algo falla.',
+        'Cada productor tiene su propia oficina, con sus datos separados de los de los demás. Todos los días se hace una copia de seguridad completa que además se guarda en tu Google Drive, y las actualizaciones se instalan solas y vuelven a la versión anterior si algo falla.',
       ],
       items: [
         'Copias de seguridad descargables',

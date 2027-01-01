@@ -317,7 +317,7 @@ export const pantallas: Pantalla[] = [
   { archivo: '12-cotizacion', titulo: 'Cotización', texto: 'Compañías comparadas lado a lado, con envío en PDF o por WhatsApp.' },
   { archivo: '13-tareas', titulo: 'Tareas', texto: 'Prioridad, vencimiento y tareas recurrentes.' },
   { archivo: '14-calendario', titulo: 'Calendario', texto: 'Vencimientos, cupones de pago y tareas en una vista mensual.' },
-  { archivo: '15-facturacion', titulo: 'Facturación', texto: 'El registro de lo facturado a cada compañía, mes a mes y contra el año anterior.' },
+  { archivo: '15-facturacion', titulo: 'Facturación', texto: 'El registro de lo facturado a cada compañía, mes a mes, con la opción de compararlo con el año anterior.' },
   { archivo: '16-correos', titulo: 'Avisos automáticos', texto: 'Los correos que envía el sistema, cada uno con su activación.' },
   { archivo: '17-configuracion', titulo: 'Configuración', texto: 'Marca, catálogos, usuarios y backups.' },
   { archivo: '18-portal', titulo: 'Portal del Asegurado', texto: 'El asegurado consulta sus pólizas y su documentación con un enlace, sin contraseña.' },

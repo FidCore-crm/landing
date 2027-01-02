@@ -8,7 +8,7 @@
  * si una página indexable falta en el mapa o si una con noindex aparece en él.
  */
 import { CONSULTAS_ABIERTAS, EMAIL_CONTACTO, MOSTRAR_SUSCRIPCION, PRECIO_ARS, WHATSAPP_NUMERO, WHATSAPP_TEXTO } from '../config'
-import { areas, diferenciales, pantallas, type Pregunta } from './contenido'
+import { areas, diferenciales, pantallas, urlCaptura, type Pregunta } from './contenido'
 import { paginasDeFunciones } from './funciones'
 
 export const SITIO = 'https://fidcore.com.ar'
@@ -99,7 +99,7 @@ export function software() {
     audience: { '@type': 'BusinessAudience', audienceType: 'Productores asesores de seguros' },
     publisher: { '@id': ID_ORG },
     featureList: [...diferenciales.map((d) => `${d.eyebrow}: ${d.titulo}`), ...areas.map((a) => `${a.titulo}: ${a.items.join(', ')}`)],
-    screenshot: pantallas.map((p) => ({ '@type': 'ImageObject', url: url(`/producto/${p.archivo}.webp`), caption: `${p.titulo}: ${p.texto}` })),
+    screenshot: pantallas.map((p) => ({ '@type': 'ImageObject', url: url(urlCaptura(p.archivo)), caption: `${p.titulo}: ${p.texto}` })),
     ...(MOSTRAR_SUSCRIPCION
       ? { offers: { '@type': 'Offer', price: PRECIO_ARS, priceCurrency: 'ARS', url: `${SITIO}/#precio`, availability: 'https://schema.org/InStock' } }
       : {}),

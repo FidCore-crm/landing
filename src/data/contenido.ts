@@ -302,6 +302,21 @@ export const diferenciales: Diferencial[] = [
   },
 ]
 
+/**
+ * La versión de las capturas de public/producto/ (01/01/2027: CRM 1.1.118). Va en la dirección de cada imagen porque
+ * se rehacen con el mismo nombre de archivo: el navegador que ya tenía guardadas las anteriores las seguía mostrando, y
+ * el carrusel se veía mezclado, con láminas viejas y nuevas (03/01/2027). **Al rehacer las capturas, cambiarla.**
+ */
+export const VERSION_CAPTURAS = '1.1.118'
+
+/** La dirección de una captura (sin tamaño: la de 2200 px; 800 o 1400: la versión liviana), con su versión. */
+export const urlCaptura = (archivo: string, tamano?: 800 | 1400) =>
+  `/producto/${archivo}${tamano ? `-${tamano}` : ''}.webp?v=${VERSION_CAPTURAS}`
+
+/** El `srcset` de una captura: el teléfono baja la que le sirve. */
+export const srcsetCaptura = (archivo: string) =>
+  `${urlCaptura(archivo, 800)} 800w, ${urlCaptura(archivo, 1400)} 1400w, ${urlCaptura(archivo)} 2200w`
+
 export const pantallas: Pantalla[] = [
   { archivo: '01-dashboard', titulo: 'Panel principal', texto: 'Vencimientos del día, tareas pendientes y siniestros sin movimiento, en una sola pantalla.' },
   { archivo: '02-analisis', titulo: 'Análisis de cartera', texto: 'Composición por compañía, ramo, cobertura y medio de pago, con su evolución.' },

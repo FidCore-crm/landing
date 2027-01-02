@@ -1,5 +1,5 @@
 ---
-import { pantallas } from '../data/contenido'
+import { pantallas, srcsetCaptura, urlCaptura } from '../data/contenido'
 import { Icon } from 'astro-icon/components'
 
 /**
@@ -88,8 +88,8 @@ import { Icon } from 'astro-icon/components'
                   <span class="h-2 w-2 rounded-full bg-white/15" />
                 </div>
                 <img
-                  src={`/producto/${p.archivo}.webp`}
-                  srcset={`/producto/${p.archivo}-800.webp 800w, /producto/${p.archivo}-1400.webp 1400w, /producto/${p.archivo}.webp 2200w`}
+                  src={urlCaptura(p.archivo)}
+                  srcset={srcsetCaptura(p.archivo)}
                   sizes="(max-width: 640px) 88vw, min(78vw, 56rem)"
                   alt={`${p.titulo}: ${p.texto}`}
                   width="2200"

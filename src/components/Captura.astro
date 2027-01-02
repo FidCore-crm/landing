@@ -1,4 +1,5 @@
 ---
+import { srcsetCaptura, urlCaptura } from '../data/contenido'
 /**
  * Una captura del sistema en su ventana, como en el carrusel de la portada: las de public/producto/, con las
  * versiones de 800 y 1400 px (scripts/capturas-livianas.mjs) para que el teléfono baje la que le sirve.
@@ -21,8 +22,8 @@ const { archivo, alt, primera = false, sizes = '(min-width: 1280px) 1100px, 92vw
     <span class="h-2 w-2 rounded-full bg-white/15"></span>
   </div>
   <img
-    src={`/producto/${archivo}.webp`}
-    srcset={`/producto/${archivo}-800.webp 800w, /producto/${archivo}-1400.webp 1400w, /producto/${archivo}.webp 2200w`}
+    src={urlCaptura(archivo)}
+    srcset={srcsetCaptura(archivo)}
     sizes={sizes}
     alt={alt}
     width="2200"

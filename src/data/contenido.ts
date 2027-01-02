@@ -206,7 +206,6 @@ export const areas: Area[] = [
     items: [
       'Usuarios y permisos',
       'Copia diaria en tu Google Drive',
-      'Backups descargables',
       'Actualizaciones automáticas',
       'Centro de ayuda integrado',
     ],
@@ -369,7 +368,7 @@ export const gruposDePreguntas: GrupoDePreguntas[] = [
       },
       {
         p: '¿Puedo descargar las copias de seguridad?',
-        r: 'Sí. Las copias diarias se descargan desde el sistema y se conservan 30 días, además de la que se guarda en tu Google Drive.',
+        r: 'Sí. Todos los días se guarda una copia completa, con la base de datos y los documentos, en tu cuenta de Google Drive, y desde ahí la descargás cuando quieras. Se conservan las de los últimos 30 días.',
       },
       {
         p: '¿Hay ayuda dentro del sistema?',

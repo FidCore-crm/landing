@@ -105,7 +105,7 @@ const crm: PaginaFuncion = {
         'Todos los días se hace una copia de seguridad completa que se guarda en tu Google Drive, y las actualizaciones se instalan solas y vuelven a la versión anterior si algo falla.',
       ],
       items: [
-        'Copias de seguridad descargables',
+        'Las copias de los últimos 30 días, en tu Google Drive',
         'Todo el sistema en el teléfono, con las mismas funciones',
         'Centro de ayuda dentro del sistema',
       ],
